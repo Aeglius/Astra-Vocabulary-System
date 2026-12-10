@@ -1,0 +1,38 @@
+# Python & Virtual Environment
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+
+# Desktop Rust / PyInstaller Build Artifacts
+build/
+desktop-tauri/target/
+engine/
+*.exe
+*.pdb
+
+# Local User Database, WebView Cache & Audio Cache (keep private per machine)
+data/
+*.db
+*.db-wal
+*.db-shm
+*.log
+audio_cache/
+
+# Raw ETL download cache (large ecdict.csv & zips; generated wordbooks/*.json ARE kept)
+scripts/_raw_cache/
+
+# Local backups & release archives
+backups/
+*.zip
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,37 @@
+[package]
+name = "astra-vocabulary-desktop"
+version = "7.1.0"
+edition = "2021"
+authors = ["Aeglius"]
+description = "Astra Vocabulary System - Antigravity-Grade Frameless Windows Desktop Studio"
+license = "MIT"
+publish = false
+
+[[bin]]
+name = "AstraVocabulary"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "=2.7.6", default-features = false, features = ["config-json"] }
+
+[dependencies]
+tauri = { version = "=2.12.7", default-features = false, features = ["wry", "custom-protocol", "tray-icon", "compression"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+windows = { version = "=0.62.2", features = [
+  "Win32_Foundation",
+  "Win32_Graphics_Dwm",
+  "Win32_Security",
+  "Win32_System_JobObjects",
+  "Win32_System_Threading",
+  "Win32_UI_HiDpi",
+  "Win32_UI_Shell",
+  "Win32_UI_WindowsAndMessaging"
+] }
+
+[profile.release]
+lto = true
+codegen-units = 1
+opt-level = "z"
+strip = true
+panic = "abort"

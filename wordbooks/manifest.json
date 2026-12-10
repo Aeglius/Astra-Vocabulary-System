@@ -1,0 +1,162 @@
+[
+  {
+    "id": "zhongkao-core",
+    "name": "中考英语核心高频词",
+    "category": "中学升学",
+    "level": "初中 · 中考核心",
+    "description": "整合全国中考考纲词表与初中核心词汇，夯实基础高频词形、音标、多义与例句。",
+    "file": "zhongkao-core.json",
+    "totalWords": 2020,
+    "unitCount": 102
+  },
+  {
+    "id": "gaokao-4600",
+    "name": "高考常见核心 4600 词",
+    "category": "中学升学",
+    "level": "高中 · 高考核心",
+    "description": "融合全国高考考纲词表、人教版高中核心词及阅读完形高频词，精选 4,600 词，配多义精解与双语例句。",
+    "file": "gaokao-4600.json",
+    "totalWords": 4600,
+    "unitCount": 229
+  },
+  {
+    "id": "cet4-core",
+    "name": "大学英语四级 CET-4 核心词",
+    "category": "大学考级",
+    "level": "大学 · CET-4 考纲",
+    "description": "覆盖全国大学英语四级全量高频考纲词与阅读核心词，助力四级高分通关。",
+    "file": "cet4-core.json",
+    "totalWords": 4600,
+    "unitCount": 233
+  },
+  {
+    "id": "cet6-core",
+    "name": "大学英语六级 CET-6 核心词",
+    "category": "大学考级",
+    "level": "大学 · CET-6 进阶",
+    "description": "精选大学英语六级核心难点词、高频写作替换词与学术阅读核心词。",
+    "file": "cet6-core.json",
+    "totalWords": 4200,
+    "unitCount": 210
+  },
+  {
+    "id": "kaoyan-core",
+    "name": "考研英语大纲核心 5500 词",
+    "category": "大学考级",
+    "level": "考研 · 英语一/二",
+    "description": "全面覆盖考研英语大纲 5500 核心词，强化熟词僻义、跨词性多义辨析与真题语境例句。",
+    "file": "kaoyan-core.json",
+    "totalWords": 5310,
+    "unitCount": 266
+  },
+  {
+    "id": "ielts-core",
+    "name": "雅思全常见核心词汇",
+    "category": "留学考试",
+    "level": "留学 · 雅思 6.5–8.0+",
+    "description": "覆盖雅思听说读写全场景高频词与学术核心词汇，配备音节拆分、美/英音标与多义精解。",
+    "file": "ielts-core.json",
+    "totalWords": 6528,
+    "unitCount": 331
+  },
+  {
+    "id": "toefl-core",
+    "name": "托福 TOEFL 核心词汇",
+    "category": "留学考试",
+    "level": "留学 · 托福 95–115+",
+    "description": "覆盖托福阅读学科词汇、听力校园/讲座高频词及综合写作核心词。",
+    "file": "toefl-core.json",
+    "totalWords": 6000,
+    "unitCount": 300
+  },
+  {
+    "id": "sat-core",
+    "name": "SAT 学术高频核心词",
+    "category": "留学考试",
+    "level": "留学 · 美本 SAT",
+    "description": "精选新 SAT 阅读文法与学术论证高频词汇，强化精确语境语义辨析。",
+    "file": "sat-core.json",
+    "totalWords": 4200,
+    "unitCount": 209
+  },
+  {
+    "id": "gre-core",
+    "name": "GRE 学术高阶词汇",
+    "category": "留学考试",
+    "level": "留学 · 研究生 GRE",
+    "description": "覆盖 GRE 填空等价高频词与高阶学术核心词汇，深度攻克抽象多义词。",
+    "file": "gre-core.json",
+    "totalWords": 6500,
+    "unitCount": 325
+  },
+  {
+    "id": "gre-master-18k",
+    "name": "GRE 终极全量 16800 词专项",
+    "category": "留学考试",
+    "level": "GRE 专项 · 16,800 词",
+    "description": "超大 16,800 词量 GRE 终极专项全词库：完整囊括 GRE 核心/红宝/3000 全量词汇、SAT/TEM-8/GMAT/TOEFL 高难学术词与拉丁希腊高阶书面语，按字母切分单元，配音节拆分与多义精解。",
+    "file": "gre-master-18k.json",
+    "totalWords": 16800,
+    "unitCount": 673
+  },
+  {
+    "id": "tem4-core",
+    "name": "英语专业四级 TEM-4 核心词",
+    "category": "专业商务",
+    "level": "英语专业 · 专四",
+    "description": "面向英语专业本科生与高阶学习者，覆盖专四完形、听写、阅读核心词表。",
+    "file": "tem4-core.json",
+    "totalWords": 4023,
+    "unitCount": 203
+  },
+  {
+    "id": "tem8-core",
+    "name": "英语专业八级 TEM-8 高阶词",
+    "category": "专业商务",
+    "level": "英语专业 · 专八",
+    "description": "专八高阶文学、翻译与外刊精读核心词汇，显著拓展高阶表达维度。",
+    "file": "tem8-core.json",
+    "totalWords": 5500,
+    "unitCount": 276
+  },
+  {
+    "id": "gmat-core",
+    "name": "GMAT 商科逻辑核心词",
+    "category": "专业商务",
+    "level": "商学院 · GMAT",
+    "description": "商科管理、经济金融与批判性逻辑推理高频词汇精选。",
+    "file": "gmat-core.json",
+    "totalWords": 3301,
+    "unitCount": 167
+  },
+  {
+    "id": "bec-business",
+    "name": "BEC 职场商务英语核心词",
+    "category": "专业商务",
+    "level": "职场 · 剑桥商务",
+    "description": "覆盖外企办公、商务谈判、市场营销、财务汇报等真实职场高频词汇。",
+    "file": "bec-business.json",
+    "totalWords": 2808,
+    "unitCount": 141
+  },
+  {
+    "id": "gaokao-phrases",
+    "name": "高中 / 高考常见高频词组",
+    "category": "高频词组",
+    "level": "高中 · 高考核心词组 2000",
+    "description": "精选高中人教版与全国高考阅读、完形、写作高频动词短语、介词短语与固定搭配 2,000 条，剔除冷僻科技术语，支持整句美音朗读、多义辨析与艾宾浩斯复习。",
+    "file": "gaokao-phrases.json",
+    "totalWords": 2000,
+    "unitCount": 103
+  },
+  {
+    "id": "ielts-phrases",
+    "name": "雅思高频学术词组与搭配",
+    "category": "高频词组",
+    "level": "留学 · 雅思读写词组 2200",
+    "description": "覆盖雅思阅读同义替换、大小作文高分学术搭配与口语地道短语 2,200 条，含多义精解、原境例句与整句美/英音朗读。",
+    "file": "ielts-phrases.json",
+    "totalWords": 2200,
+    "unitCount": 113
+  }
+]

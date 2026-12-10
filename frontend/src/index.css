@@ -1,0 +1,3584 @@
+@import "tailwindcss";
+@import "./fonts.css";
+
+/* ============================================================================
+   Astra Vocabulary System — UI v3 "Atelier Edition"
+   Synthesized from:
+     • Apple iOS 26 / VisionOS Liquid Glass (optical rim refraction + live specular glare)
+     • Dribbble Mindful EdTech Soft UI 2.0 & Claymorphism (Langino / tactile porcelain)
+     • Linear & Craft.do (negative-tracked display type, 8pt rhythm, zero harsh borders)
+     • 不背单词 & 墨墨背单词 (meditative focus + clinical data clarity)
+   ============================================================================ */
+
+:root {
+  --font-display: "Outfit", "Plus Jakarta Sans", "Noto Sans SC", "Alibaba PuHuiTi 3.0", "PingFang SC", "DengXian", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans SC", "Alibaba PuHuiTi 3.0", "PingFang SC", "DengXian", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Mono", "DIN Next LT Pro", ui-monospace, monospace;
+
+  /* Dynamic Animation Parameters (tuned live in Student Backend) */
+  --anim-speed: 1;
+  --dur-fast: calc(180ms / var(--anim-speed));
+  --dur-base: calc(260ms / var(--anim-speed));
+  --dur-enter: calc(380ms / var(--anim-speed));
+  --dur-paradigm: calc(360ms / var(--anim-speed));
+  --ease-motion: cubic-bezier(0.22, 1, 0.36, 1);
+  --hover-lift: -2.5px;
+  --btn-press: 0.97;
+  --enter-y: 10px;
+  --paradigm-shift: 12px;
+  --paradigm-track: 0.02em;
+  --deck-tilt: 1.5deg;
+  --stamp-scale: 1.45;
+}
+
+/* Animation Intensity Presets */
+[data-anim="off"] {
+  --dur-fast: 0ms;
+  --dur-base: 0ms;
+  --dur-enter: 0ms;
+  --dur-paradigm: 0ms;
+  --hover-lift: 0px;
+  --btn-press: 1;
+  --enter-y: 0px;
+  --paradigm-shift: 0px;
+  --paradigm-track: 0em;
+  --deck-tilt: 0deg;
+  --stamp-scale: 1;
+}
+
+[data-anim="subtle"] {
+  --ease-motion: cubic-bezier(0.22, 1, 0.36, 1);
+  --hover-lift: -2px;
+  --btn-press: 0.98;
+  --enter-y: 8px;
+  --paradigm-shift: 10px;
+  --paradigm-track: 0.018em;
+  --deck-tilt: 1.4deg;
+  --stamp-scale: 1.38;
+}
+
+[data-anim="rich"] {
+  --ease-motion: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --hover-lift: -5px;
+  --btn-press: 0.935;
+  --enter-y: 18px;
+  --paradigm-shift: 20px;
+  --paradigm-track: 0.038em;
+  --deck-tilt: 2.6deg;
+  --stamp-scale: 1.75;
+}
+
+[data-anim="off"] *,
+[data-anim="off"] *::before,
+[data-anim="off"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+
+[data-specular="off"] .astra-specular::after {
+  display: none !important;
+}
+
+[data-ambient="off"] .astra-grain-overlay {
+  opacity: 0 !important;
+}
+
+/* ============================================================================
+   1. MODERN SOFT 2.0 / TACTILE PORCELAIN + CLAY (neumorphism · light)
+   Warm ivory-porcelain floating surfaces, tinted lilac-slate diffused depth,
+   ZERO harsh 1px outlines, puffy clay pastel tiles & sculpted squircle icons.
+   ============================================================================ */
+[data-style="neumorphism"][data-mode="light"] {
+  --text-primary: #171a2b;
+  --text-secondary: #58607a;
+  --text-muted: #939bb3;
+
+  --brand: #6d55fa;
+  --brand-2: #8f7bff;
+  --brand-soft: rgba(109, 85, 250, 0.1);
+  --coral: #ff6e48;
+  --coral-soft: rgba(255, 110, 72, 0.11);
+  --accent: #6d55fa;
+  --accent-2: #ff6e48;
+  --accent-soft: rgba(109, 85, 250, 0.1);
+  --accent-glow: rgba(109, 85, 250, 0.22);
+
+  --success: #0ea572;
+  --success-soft: rgba(14, 165, 114, 0.11);
+  --warning: #e5930b;
+  --warning-soft: rgba(229, 147, 11, 0.13);
+  --danger: #ec3f66;
+  --danger-soft: rgba(236, 63, 102, 0.11);
+
+  --shell-bg: rgba(255, 255, 255, 0.68);
+  --sidebar-bg: rgba(255, 255, 255, 0.56);
+  --surface-bg: rgba(255, 255, 255, 0.94);
+  --surface-bg-strong: #ffffff;
+  --surface-card: #ffffff;
+  --surface-hover: #fdfcff;
+  --surface-inset: #f2f1f8;
+  --surface-border: rgba(255, 255, 255, 0.92);
+  --surface-border-strong: rgba(109, 85, 250, 0.18);
+  --surface-divider: rgba(94, 102, 138, 0.09);
+  --surface-blur: blur(22px) saturate(140%);
+
+  /* Tactile Soft UI 2.0 elevation — warm violet-tinted ambient shadow + top rim light */
+  --surface-shadow:
+    0 24px 54px -22px rgba(72, 65, 128, 0.14),
+    0 6px 16px -6px rgba(72, 65, 128, 0.06),
+    inset 0 1.5px 0 0 rgba(255, 255, 255, 1),
+    inset 0 -1px 0 0 rgba(94, 102, 138, 0.05);
+  --surface-shadow-sm:
+    0 12px 28px -14px rgba(72, 65, 128, 0.12),
+    0 2px 8px -3px rgba(72, 65, 128, 0.05),
+    inset 0 1px 0 0 rgba(255, 255, 255, 1);
+  --inset-shadow:
+    inset 0 2px 6px rgba(72, 65, 128, 0.08),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.95);
+
+  /* Claymorphic CTA button (puffy 3D soft pillow feel) */
+  --cta-bg: linear-gradient(135deg, #866eff 0%, #6448f5 100%);
+  --cta-fg: #ffffff;
+  --cta-shadow:
+    0 14px 28px -10px rgba(100, 72, 245, 0.52),
+    inset 0 2px 3px rgba(255, 255, 255, 0.42),
+    inset 0 -3px 6px rgba(48, 28, 160, 0.24);
+
+  --nav-active-bg: linear-gradient(135deg, #fff2ed 0%, #ffe6dc 100%);
+  --nav-active-fg: #e25329;
+  --nav-active-shadow:
+    0 8px 18px -8px rgba(255, 110, 72, 0.28),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
+    inset 0 -2px 4px rgba(255, 110, 72, 0.08);
+
+  /* Claymorphic pastel tiles */
+  --clay-peach-bg: linear-gradient(145deg, #fff5f0 0%, #ffe8dd 100%);
+  --clay-peach-shadow:
+    0 16px 32px -16px rgba(235, 110, 75, 0.26),
+    inset 0 3px 6px rgba(255, 255, 255, 0.95),
+    inset 0 -4px 10px rgba(240, 130, 96, 0.14);
+
+  --clay-lavender-bg: linear-gradient(145deg, #f5f2ff 0%, #eae4ff 100%);
+  --clay-lavender-shadow:
+    0 16px 32px -16px rgba(109, 85, 250, 0.24),
+    inset 0 3px 6px rgba(255, 255, 255, 0.95),
+    inset 0 -4px 10px rgba(124, 93, 250, 0.14);
+
+  --clay-mint-bg: linear-gradient(145deg, #edfdf6 0%, #d9f9eb 100%);
+  --clay-mint-shadow:
+    0 16px 32px -16px rgba(14, 165, 114, 0.22),
+    inset 0 3px 6px rgba(255, 255, 255, 0.95),
+    inset 0 -4px 10px rgba(16, 185, 129, 0.12);
+
+  --flip-card-bg: linear-gradient(145deg, #1b1e33 0%, #101222 100%);
+  --flip-digit-bg: rgba(255, 255, 255, 0.085);
+  --specular-color: rgba(255, 255, 255, 0.55);
+  --grain-opacity: 0.025;
+  --dropdown-bg: #ffffff;
+}
+
+/* ============================================================================
+   2. MODERN SOFT 2.0 · VELVET GRAPHITE (neumorphism · dark)
+   ============================================================================ */
+[data-style="neumorphism"][data-mode="dark"] {
+  --text-primary: #f2f4fb;
+  --text-secondary: #9ba4be;
+  --text-muted: #69728e;
+
+  --brand: #9c86ff;
+  --brand-2: #7c5dfa;
+  --brand-soft: rgba(156, 134, 255, 0.16);
+  --coral: #ff8562;
+  --coral-soft: rgba(255, 133, 98, 0.16);
+  --accent: #9c86ff;
+  --accent-2: #ff8562;
+  --accent-soft: rgba(156, 134, 255, 0.16);
+  --accent-glow: rgba(156, 134, 255, 0.3);
+
+  --success: #34d399;
+  --success-soft: rgba(52, 211, 153, 0.15);
+  --warning: #fbbf24;
+  --warning-soft: rgba(251, 191, 36, 0.15);
+  --danger: #fb7185;
+  --danger-soft: rgba(251, 113, 133, 0.15);
+
+  --shell-bg: rgba(21, 23, 35, 0.88);
+  --sidebar-bg: rgba(18, 20, 31, 0.92);
+  --surface-bg: #1d2030;
+  --surface-bg-strong: #23273a;
+  --surface-card: #1f2233;
+  --surface-hover: #262a3f;
+  --surface-inset: #151724;
+  --surface-border: rgba(255, 255, 255, 0.06);
+  --surface-border-strong: rgba(156, 134, 255, 0.28);
+  --surface-divider: rgba(255, 255, 255, 0.06);
+  --surface-blur: blur(20px);
+
+  --surface-shadow:
+    12px 14px 32px rgba(7, 8, 16, 0.62),
+    -6px -6px 18px rgba(48, 53, 80, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --surface-shadow-sm:
+    7px 9px 20px rgba(7, 8, 16, 0.5),
+    -4px -4px 12px rgba(48, 53, 80, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  --inset-shadow:
+    inset 3px 4px 10px rgba(6, 7, 14, 0.7),
+    inset -2px -2px 8px rgba(50, 56, 84, 0.2);
+
+  --cta-bg: linear-gradient(135deg, #9c86ff 0%, #7455f6 100%);
+  --cta-fg: #ffffff;
+  --cta-shadow:
+    0 12px 28px -8px rgba(116, 85, 246, 0.55),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.35),
+    inset 0 -3px 6px rgba(20, 12, 70, 0.35);
+
+  --nav-active-bg: linear-gradient(135deg, rgba(255, 133, 98, 0.2), rgba(255, 110, 72, 0.1));
+  --nav-active-fg: #ff9a7a;
+  --nav-active-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+
+  --clay-peach-bg: linear-gradient(145deg, rgba(255, 133, 98, 0.18), rgba(255, 110, 72, 0.07));
+  --clay-peach-shadow: 0 12px 26px -12px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.14);
+
+  --clay-lavender-bg: linear-gradient(145deg, rgba(156, 134, 255, 0.2), rgba(124, 93, 250, 0.08));
+  --clay-lavender-shadow: 0 12px 26px -12px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.14);
+
+  --clay-mint-bg: linear-gradient(145deg, rgba(52, 211, 153, 0.18), rgba(16, 185, 129, 0.07));
+  --clay-mint-shadow: 0 12px 26px -12px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.14);
+
+  --flip-card-bg: linear-gradient(145deg, #111321 0%, #090a14 100%);
+  --flip-digit-bg: rgba(255, 255, 255, 0.09);
+  --specular-color: rgba(255, 255, 255, 0.11);
+  --grain-opacity: 0.038;
+  --dropdown-bg: #1d2030;
+}
+
+/* ============================================================================
+   3. APPLE iOS 26 LIQUID GLASS · CRYSTAL DAYLIGHT (liquid-glass · light)
+   Thick optical crystal lens: high-saturation blur, specular top-left rim,
+   mouse-tracking glare reflection, inner glass cushion over diffused mesh/photo.
+   ============================================================================ */
+[data-style="liquid-glass"][data-mode="light"] {
+  --text-primary: #14192b;
+  --text-secondary: #4a546f;
+  --text-muted: #7984a1;
+
+  --brand: #6c55f9;
+  --brand-2: #0ea5e9;
+  --brand-soft: rgba(108, 85, 249, 0.12);
+  --coral: #ff6940;
+  --coral-soft: rgba(255, 105, 64, 0.12);
+  --accent: #6c55f9;
+  --accent-2: #0ea5e9;
+  --accent-soft: rgba(108, 85, 249, 0.12);
+  --accent-glow: rgba(108, 85, 249, 0.24);
+
+  --success: #059669;
+  --success-soft: rgba(5, 150, 105, 0.12);
+  --warning: #d97706;
+  --warning-soft: rgba(217, 119, 6, 0.13);
+  --danger: #e11d48;
+  --danger-soft: rgba(225, 29, 72, 0.12);
+
+  --shell-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.56) 0%, rgba(255, 255, 255, 0.34) 100%);
+  --sidebar-bg: rgba(255, 255, 255, 0.34);
+  --surface-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.42) 100%);
+  --surface-bg-strong: rgba(255, 255, 255, 0.86);
+  --surface-card: linear-gradient(145deg, rgba(255, 255, 255, 0.68) 0%, rgba(255, 255, 255, 0.38) 100%);
+  --surface-hover: rgba(255, 255, 255, 0.78);
+  --surface-inset: rgba(255, 255, 255, 0.44);
+  --surface-border: rgba(255, 255, 255, 0.78);
+  --surface-border-strong: rgba(255, 255, 255, 0.96);
+  --surface-divider: rgba(20, 25, 43, 0.08);
+  --surface-blur: blur(34px) saturate(195%);
+
+  /* Multi-layered Liquid Glass optical lens shadow & dual specular edge */
+  --surface-shadow:
+    0 24px 56px -18px rgba(48, 56, 108, 0.16),
+    inset 0 2px 1px 0 rgba(255, 255, 255, 0.96),
+    inset 1.5px 0 1px 0 rgba(255, 255, 255, 0.65),
+    inset 0 -2px 5px 0 rgba(48, 56, 108, 0.06);
+  --surface-shadow-sm:
+    0 12px 30px -12px rgba(48, 56, 108, 0.13),
+    inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.94),
+    inset 0 -1.5px 4px 0 rgba(48, 56, 108, 0.05);
+  --inset-shadow:
+    inset 0 1.5px 4px rgba(15, 23, 42, 0.07),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.76);
+
+  --cta-bg: linear-gradient(135deg, #8369ff 0%, #5c4bf5 100%);
+  --cta-fg: #ffffff;
+  --cta-shadow:
+    0 12px 26px -8px rgba(108, 85, 249, 0.48),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.55);
+
+  --nav-active-bg: rgba(255, 255, 255, 0.82);
+  --nav-active-fg: #e25329;
+  --nav-active-shadow:
+    0 10px 24px -10px rgba(255, 105, 64, 0.28),
+    inset 0 1.5px 1px #ffffff;
+
+  --clay-peach-bg: linear-gradient(145deg, rgba(255, 238, 229, 0.74), rgba(255, 248, 244, 0.44));
+  --clay-peach-shadow: var(--surface-shadow-sm);
+  --clay-lavender-bg: linear-gradient(145deg, rgba(238, 233, 255, 0.76), rgba(248, 246, 255, 0.44));
+  --clay-lavender-shadow: var(--surface-shadow-sm);
+  --clay-mint-bg: linear-gradient(145deg, rgba(220, 252, 235, 0.74), rgba(242, 253, 248, 0.44));
+  --clay-mint-shadow: var(--surface-shadow-sm);
+
+  --flip-card-bg: linear-gradient(145deg, rgba(18, 22, 40, 0.84), rgba(11, 14, 28, 0.9));
+  --flip-digit-bg: rgba(255, 255, 255, 0.12);
+  --specular-color: rgba(255, 255, 255, 0.52);
+  --grain-opacity: 0.026;
+  --dropdown-bg: #f6f7fc;
+}
+
+/* ============================================================================
+   4. APPLE iOS 26 LIQUID GLASS · MIDNIGHT VISIONOS (liquid-glass · dark)
+   ============================================================================ */
+[data-style="liquid-glass"][data-mode="dark"] {
+  --text-primary: #f2f7ff;
+  --text-secondary: rgba(214, 226, 248, 0.76);
+  --text-muted: rgba(162, 180, 212, 0.54);
+
+  --brand: #7dd3fc;
+  --brand-2: #a78bfa;
+  --brand-soft: rgba(125, 211, 252, 0.14);
+  --coral: #fb7185;
+  --coral-soft: rgba(251, 113, 133, 0.16);
+  --accent: #7dd3fc;
+  --accent-2: #a78bfa;
+  --accent-soft: rgba(125, 211, 252, 0.14);
+  --accent-glow: rgba(125, 211, 252, 0.34);
+
+  --success: #5eead4;
+  --success-soft: rgba(45, 212, 191, 0.16);
+  --warning: #fcd34d;
+  --warning-soft: rgba(251, 191, 36, 0.16);
+  --danger: #fb7185;
+  --danger-soft: rgba(251, 113, 133, 0.18);
+
+  --shell-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.075) 0%, rgba(12, 18, 34, 0.44) 100%);
+  --sidebar-bg: rgba(14, 20, 38, 0.38);
+  --surface-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.105) 0%, rgba(18, 28, 52, 0.48) 54%, rgba(10, 16, 32, 0.58) 100%);
+  --surface-bg-strong: linear-gradient(145deg, rgba(28, 38, 66, 0.9) 0%, rgba(12, 18, 34, 0.94) 100%);
+  --surface-card: linear-gradient(145deg, rgba(255, 255, 255, 0.088) 0%, rgba(18, 28, 50, 0.42) 100%);
+  --surface-hover: rgba(255, 255, 255, 0.13);
+  --surface-inset: rgba(255, 255, 255, 0.06);
+  --surface-border: rgba(255, 255, 255, 0.18);
+  --surface-border-strong: rgba(255, 255, 255, 0.38);
+  --surface-divider: rgba(255, 255, 255, 0.08);
+  --surface-blur: blur(36px) saturate(190%);
+
+  --surface-shadow:
+    0 28px 68px -20px rgba(0, 0, 0, 0.76),
+    inset 0 1.5px 0 0 rgba(255, 255, 255, 0.38),
+    inset 1px 0 0 0 rgba(255, 255, 255, 0.16),
+    inset 0 -2px 5px 0 rgba(0, 0, 0, 0.25);
+  --surface-shadow-sm:
+    0 14px 36px -14px rgba(0, 0, 0, 0.62),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.28),
+    inset 0 -1px 4px 0 rgba(0, 0, 0, 0.2);
+  --inset-shadow:
+    inset 0 1px 4px rgba(0, 0, 0, 0.44),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+
+  /* Signature Apple VisionOS luminous ice-white CTA */
+  --cta-bg: linear-gradient(180deg, #f4faff 0%, #d4ebff 100%);
+  --cta-fg: #091326;
+  --cta-shadow:
+    0 10px 28px -6px rgba(125, 211, 252, 0.46),
+    inset 0 1.5px 1px #ffffff;
+
+  --nav-active-bg: linear-gradient(180deg, rgba(242, 249, 255, 0.94), rgba(212, 236, 255, 0.88));
+  --nav-active-fg: #0a1528;
+  --nav-active-shadow: 0 8px 22px -6px rgba(125, 211, 252, 0.38), inset 0 1px 0 #ffffff;
+
+  --clay-peach-bg: linear-gradient(145deg, rgba(251, 146, 120, 0.2), rgba(255, 255, 255, 0.05));
+  --clay-peach-shadow: var(--surface-shadow-sm);
+  --clay-lavender-bg: linear-gradient(145deg, rgba(167, 139, 250, 0.22), rgba(255, 255, 255, 0.05));
+  --clay-lavender-shadow: var(--surface-shadow-sm);
+  --clay-mint-bg: linear-gradient(145deg, rgba(94, 234, 212, 0.2), rgba(255, 255, 255, 0.05));
+  --clay-mint-shadow: var(--surface-shadow-sm);
+
+  --flip-card-bg: linear-gradient(145deg, rgba(8, 12, 24, 0.82), rgba(14, 22, 44, 0.74));
+  --flip-digit-bg: rgba(255, 255, 255, 0.1);
+  --specular-color: rgba(255, 255, 255, 0.18);
+  --grain-opacity: 0.04;
+  --dropdown-bg: #0f172a;
+}
+
+/* ============================================================================
+   5. MODERN FLAT · CLEAN EDITORIAL 2D (flat · light / dark)
+   Zero shadow clutter, zero blur lag, razor-sharp 1px solid hairlines & crisp fills
+   ============================================================================ */
+[data-style="flat"][data-mode="light"] {
+  --text-primary: #111827;
+  --text-secondary: #4b5563;
+  --text-muted: #9ca3af;
+
+  --brand: #4f46e5;
+  --brand-2: #6366f1;
+  --brand-soft: #eef2ff;
+  --coral: #ef4444;
+  --coral-soft: #fef2f2;
+  --accent: #4f46e5;
+  --accent-2: #ef4444;
+  --accent-soft: #eef2ff;
+  --accent-glow: rgba(79, 70, 229, 0.16);
+
+  --success: #059669;
+  --success-soft: #ecfdf5;
+  --warning: #d97706;
+  --warning-soft: #fffbeb;
+  --danger: #dc2626;
+  --danger-soft: #fef2f2;
+
+  --shell-bg: #f8fafc;
+  --sidebar-bg: #ffffff;
+  --surface-bg: #ffffff;
+  --surface-bg-strong: #ffffff;
+  --surface-card: #ffffff;
+  --surface-hover: #f9fafb;
+  --surface-inset: #f3f4f6;
+  --surface-border: #e5e7eb;
+  --surface-border-strong: #c7d2fe;
+  --surface-divider: #e5e7eb;
+  --surface-blur: none;
+
+  --surface-shadow: none;
+  --surface-shadow-sm: none;
+  --inset-shadow: inset 0 0 0 1px #e5e7eb;
+
+  --cta-bg: #4f46e5;
+  --cta-fg: #ffffff;
+  --cta-shadow: none;
+
+  --nav-active-bg: #eef2ff;
+  --nav-active-fg: #4338ca;
+  --nav-active-shadow: none;
+
+  --clay-peach-bg: #fff1f2;
+  --clay-peach-shadow: none;
+  --clay-lavender-bg: #eef2ff;
+  --clay-lavender-shadow: none;
+  --clay-mint-bg: #ecfdf5;
+  --clay-mint-shadow: none;
+
+  --flip-card-bg: #111827;
+  --flip-digit-bg: #1f2937;
+  --specular-color: transparent;
+  --grain-opacity: 0;
+  --dropdown-bg: #ffffff;
+}
+
+[data-style="flat"][data-mode="dark"] {
+  --text-primary: #f3f4f6;
+  --text-secondary: #9ca3af;
+  --text-muted: #6b7280;
+
+  --brand: #6366f1;
+  --brand-2: #818cf8;
+  --brand-soft: rgba(99, 102, 241, 0.16);
+  --coral: #f87171;
+  --coral-soft: rgba(248, 113, 113, 0.16);
+  --accent: #818cf8;
+  --accent-2: #f87171;
+  --accent-soft: rgba(99, 102, 241, 0.16);
+  --accent-glow: rgba(99, 102, 241, 0.24);
+
+  --success: #10b981;
+  --success-soft: rgba(16, 185, 129, 0.15);
+  --warning: #f59e0b;
+  --warning-soft: rgba(245, 158, 11, 0.15);
+  --danger: #ef4444;
+  --danger-soft: rgba(239, 68, 68, 0.16);
+
+  --shell-bg: #0f1117;
+  --sidebar-bg: #13161f;
+  --surface-bg: #161923;
+  --surface-bg-strong: #1b1f2b;
+  --surface-card: #161923;
+  --surface-hover: #1e2230;
+  --surface-inset: #0e1017;
+  --surface-border: #252a3a;
+  --surface-border-strong: #4f46e5;
+  --surface-divider: #222736;
+  --surface-blur: none;
+
+  --surface-shadow: none;
+  --surface-shadow-sm: none;
+  --inset-shadow: inset 0 0 0 1px #252a3a;
+
+  --cta-bg: #6366f1;
+  --cta-fg: #ffffff;
+  --cta-shadow: none;
+
+  --nav-active-bg: rgba(99, 102, 241, 0.18);
+  --nav-active-fg: #a5b4fc;
+  --nav-active-shadow: none;
+
+  --clay-peach-bg: rgba(248, 113, 113, 0.12);
+  --clay-peach-shadow: none;
+  --clay-lavender-bg: rgba(99, 102, 241, 0.14);
+  --clay-lavender-shadow: none;
+  --clay-mint-bg: rgba(16, 185, 129, 0.12);
+  --clay-mint-shadow: none;
+
+  --flip-card-bg: #090b10;
+  --flip-digit-bg: #181c28;
+  --specular-color: transparent;
+  --grain-opacity: 0;
+  --dropdown-bg: #161923;
+}
+
+/* Flat style crisp border refinement */
+[data-style="flat"] .astra-squircle {
+  box-shadow: none;
+  border-radius: 10px;
+}
+
+/* ============================================================================
+   6. GEOMETRIC MINIMAL · SWISS / BAUHAUS PRECISION (geometric · light / dark)
+   Architectural dot-grid canvas, crisp 4px-8px geometric corners, bold ink rules,
+   tactile Swiss 3px offset hard accents, ultramarine & vermilion focal tones.
+   ============================================================================ */
+[data-style="geometric"][data-mode="light"] {
+  --text-primary: #121316;
+  --text-secondary: #4a4d57;
+  --text-muted: #7c808d;
+
+  --brand: #1d4ed8;
+  --brand-2: #2563eb;
+  --brand-soft: #e8efff;
+  --coral: #e13726;
+  --coral-soft: #fdece9;
+  --accent: #1d4ed8;
+  --accent-2: #e13726;
+  --accent-soft: #e8efff;
+  --accent-glow: rgba(29, 78, 216, 0.2);
+
+  --success: #047857;
+  --success-soft: #e6f6f0;
+  --warning: #b45309;
+  --warning-soft: #fef3dc;
+  --danger: #dc2626;
+  --danger-soft: #fde8e8;
+
+  --shell-bg: rgba(244, 243, 239, 0.94);
+  --sidebar-bg: #f4f3ef;
+  --surface-bg: #ffffff;
+  --surface-bg-strong: #ffffff;
+  --surface-card: #ffffff;
+  --surface-hover: #faf9f6;
+  --surface-inset: #eeede7;
+  --surface-border: #1c1e24;
+  --surface-border-strong: #1d4ed8;
+  --surface-divider: rgba(18, 19, 22, 0.16);
+  --surface-blur: none;
+
+  --surface-shadow: 4px 4px 0 0 rgba(18, 19, 22, 0.1);
+  --surface-shadow-sm: 2px 2px 0 0 rgba(18, 19, 22, 0.08);
+  --inset-shadow: inset 0 0 0 1.5px rgba(18, 19, 22, 0.22);
+
+  --cta-bg: #121316;
+  --cta-fg: #f4f3ef;
+  --cta-shadow: 3px 3px 0 0 #1d4ed8;
+
+  --nav-active-bg: #121316;
+  --nav-active-fg: #f4f3ef;
+  --nav-active-shadow: 3px 3px 0 0 #e13726;
+
+  --clay-peach-bg: #fdf0ec;
+  --clay-peach-shadow: 3px 3px 0 0 rgba(225, 55, 38, 0.26);
+  --clay-lavender-bg: #edf2ff;
+  --clay-lavender-shadow: 3px 3px 0 0 rgba(29, 78, 216, 0.26);
+  --clay-mint-bg: #eaf8f2;
+  --clay-mint-shadow: 3px 3px 0 0 rgba(4, 120, 87, 0.24);
+
+  --flip-card-bg: #121316;
+  --flip-digit-bg: #23252c;
+  --specular-color: transparent;
+  --grain-opacity: 0;
+  --dropdown-bg: #ffffff;
+}
+
+[data-style="geometric"][data-mode="dark"] {
+  --text-primary: #f2f1ec;
+  --text-secondary: #a1a5b1;
+  --text-muted: #6e7382;
+
+  --brand: #60a5fa;
+  --brand-2: #3b82f6;
+  --brand-soft: rgba(96, 165, 250, 0.16);
+  --coral: #ff5d47;
+  --coral-soft: rgba(255, 93, 71, 0.16);
+  --accent: #60a5fa;
+  --accent-2: #ff5d47;
+  --accent-soft: rgba(96, 165, 250, 0.16);
+  --accent-glow: rgba(96, 165, 250, 0.24);
+
+  --success: #34d399;
+  --success-soft: rgba(52, 211, 153, 0.15);
+  --warning: #fbbf24;
+  --warning-soft: rgba(251, 191, 36, 0.15);
+  --danger: #ff5d47;
+  --danger-soft: rgba(255, 93, 71, 0.16);
+
+  --shell-bg: rgba(14, 16, 20, 0.94);
+  --sidebar-bg: #101217;
+  --surface-bg: #161920;
+  --surface-bg-strong: #1c2029;
+  --surface-card: #161920;
+  --surface-hover: #1d212b;
+  --surface-inset: #0e1015;
+  --surface-border: rgba(242, 241, 236, 0.26);
+  --surface-border-strong: #60a5fa;
+  --surface-divider: rgba(242, 241, 236, 0.14);
+  --surface-blur: none;
+
+  --surface-shadow: 4px 4px 0 0 rgba(96, 165, 250, 0.16);
+  --surface-shadow-sm: 2px 2px 0 0 rgba(242, 241, 236, 0.1);
+  --inset-shadow: inset 0 0 0 1px rgba(242, 241, 236, 0.2);
+
+  --cta-bg: #f2f1ec;
+  --cta-fg: #0e1014;
+  --cta-shadow: 3px 3px 0 0 #ff5d47;
+
+  --nav-active-bg: #f2f1ec;
+  --nav-active-fg: #0e1014;
+  --nav-active-shadow: 3px 3px 0 0 #60a5fa;
+
+  --clay-peach-bg: rgba(255, 93, 71, 0.12);
+  --clay-peach-shadow: 3px 3px 0 0 rgba(255, 93, 71, 0.28);
+  --clay-lavender-bg: rgba(96, 165, 250, 0.12);
+  --clay-lavender-shadow: 3px 3px 0 0 rgba(96, 165, 250, 0.28);
+  --clay-mint-bg: rgba(52, 211, 153, 0.12);
+  --clay-mint-shadow: 3px 3px 0 0 rgba(52, 211, 153, 0.25);
+
+  --flip-card-bg: #0a0b0f;
+  --flip-digit-bg: #1b1f2a;
+  --specular-color: transparent;
+  --grain-opacity: 0;
+  --dropdown-bg: #161920;
+}
+
+/* Geometric Minimal architectural overrides: sharp Swiss radii + drafting dot-grid */
+[data-style="geometric"] .astra-shell {
+  border-radius: 10px !important;
+  border-width: 1.5px;
+}
+
+[data-style="geometric"] .astra-panel,
+[data-style="geometric"] .astra-panel-strong,
+[data-style="geometric"] .astra-card,
+[data-style="geometric"] .astra-tile-peach,
+[data-style="geometric"] .astra-tile-lavender,
+[data-style="geometric"] .astra-tile-mint,
+[data-style="geometric"] .astra-flip-widget {
+  border-radius: 8px !important;
+  border-width: 1.5px;
+}
+
+[data-style="geometric"] .astra-btn,
+[data-style="geometric"] .astra-inset,
+[data-style="geometric"] .astra-nav-active,
+[data-style="geometric"] .astra-squircle {
+  border-radius: 6px !important;
+}
+
+[data-style="geometric"] .astra-squircle {
+  box-shadow: 2px 2px 0 0 rgba(18, 19, 22, 0.25);
+}
+
+[data-style="geometric"] .astra-backdrop-layer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(100, 116, 139, 0.24) 1px, transparent 1px);
+  background-size: 22px 22px;
+  pointer-events: none;
+}
+
+/* Bauhaus / Swiss tactile hard-offset snap motion */
+[data-style="geometric"] .astra-card-interactive:hover {
+  transform: translate(calc(var(--hover-lift) * 0.8), calc(var(--hover-lift) * 0.8));
+  box-shadow: 6px 6px 0 0 var(--brand);
+  border-color: var(--surface-border-strong);
+}
+
+[data-style="geometric"] .astra-card-interactive:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 0 var(--brand);
+}
+
+/* Tactile porcelain pillow press for Neumorphism 2.0 */
+[data-style="neumorphism"] .astra-card-interactive:active {
+  transform: scale(0.985);
+  box-shadow: var(--inset-shadow);
+}
+
+/* Crisp zero-bounce architectural snap for Flat */
+[data-style="flat"] .astra-card-interactive:hover {
+  transform: translateY(calc(var(--hover-lift) * 0.5));
+  border-color: var(--brand);
+}
+
+/* Optical prism sweep for Liquid Glass */
+@keyframes astra-prism-sweep {
+  0% { opacity: 0; transform: translateX(-60%); }
+  40% { opacity: 0.9; }
+  100% { opacity: 0; transform: translateX(120%); }
+}
+
+[data-style="liquid-glass"][data-specular="on"] .astra-glass-shimmer::before {
+  animation: astra-prism-sweep calc(900ms / var(--anim-speed)) cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
+/* ============================================================================
+   7. KINETIC EDITORIAL SPREAD · 外刊巨幕对页 (editorial · light / dark)
+   Archival cotton paper, terracotta & forest ink, 1px hairline book rules,
+   top magazine masthead (zero sidebar), kinetic display type & marginalia.
+   ============================================================================ */
+[data-style="editorial"][data-mode="light"] {
+  --text-primary: #171412;
+  --text-secondary: #5d554b;
+  --text-muted: #8a8073;
+
+  --brand: #c04322;
+  --brand-2: #9b351b;
+  --brand-soft: rgba(192, 67, 34, 0.1);
+  --coral: #c04322;
+  --coral-soft: rgba(192, 67, 34, 0.11);
+  --accent: #c04322;
+  --accent-2: #2c6648;
+  --accent-soft: rgba(192, 67, 34, 0.1);
+  --accent-glow: rgba(192, 67, 34, 0.2);
+
+  --success: #2c6648;
+  --success-soft: rgba(44, 102, 72, 0.11);
+  --warning: #a86414;
+  --warning-soft: rgba(168, 100, 20, 0.12);
+  --danger: #b52a2a;
+  --danger-soft: rgba(181, 42, 42, 0.11);
+
+  --paradigm-canvas: #f5efe6;
+  --shell-bg: rgba(245, 239, 230, 0.96);
+  --sidebar-bg: #efe8dc;
+  --surface-bg: #fcf9f3;
+  --surface-bg-strong: #fcf9f3;
+  --surface-card: #fcf9f3;
+  --surface-hover: #f2ebe0;
+  --surface-inset: #ece4d7;
+  --surface-border: rgba(23, 20, 18, 0.18);
+  --surface-border-strong: rgba(23, 20, 18, 0.58);
+  --surface-divider: rgba(23, 20, 18, 0.15);
+  --surface-blur: none;
+
+  --surface-shadow: 0 1px 0 rgba(23, 20, 18, 0.04);
+  --surface-shadow-sm: none;
+  --inset-shadow: inset 0 0 0 1px rgba(23, 20, 18, 0.16);
+
+  --cta-bg: #171412;
+  --cta-fg: #f8f3eb;
+  --cta-shadow: none;
+
+  --nav-active-bg: #171412;
+  --nav-active-fg: #f8f3eb;
+  --nav-active-shadow: none;
+
+  --clay-peach-bg: #f4e6de;
+  --clay-peach-shadow: none;
+  --clay-lavender-bg: #ede6da;
+  --clay-lavender-shadow: none;
+  --clay-mint-bg: #e5eee8;
+  --clay-mint-shadow: none;
+
+  --flip-card-bg: #171412;
+  --flip-digit-bg: #292420;
+  --specular-color: transparent;
+  --grain-opacity: 0.042;
+  --dropdown-bg: #fcf9f3;
+}
+
+[data-style="editorial"][data-mode="dark"] {
+  --text-primary: #f2ece1;
+  --text-secondary: #a89d8e;
+  --text-muted: #786e62;
+
+  --brand: #e2724e;
+  --brand-2: #f09070;
+  --brand-soft: rgba(226, 114, 78, 0.15);
+  --coral: #e2724e;
+  --coral-soft: rgba(226, 114, 78, 0.15);
+  --accent: #e2724e;
+  --accent-2: #72bf96;
+  --accent-soft: rgba(226, 114, 78, 0.15);
+  --accent-glow: rgba(226, 114, 78, 0.24);
+
+  --success: #72bf96;
+  --success-soft: rgba(114, 191, 150, 0.15);
+  --warning: #e0a64b;
+  --warning-soft: rgba(224, 166, 75, 0.15);
+  --danger: #e46666;
+  --danger-soft: rgba(228, 102, 102, 0.16);
+
+  --paradigm-canvas: #13110f;
+  --shell-bg: rgba(19, 17, 15, 0.96);
+  --sidebar-bg: #191613;
+  --surface-bg: #1e1a16;
+  --surface-bg-strong: #241f1a;
+  --surface-card: #1d1a16;
+  --surface-hover: #26211c;
+  --surface-inset: #151210;
+  --surface-border: rgba(242, 236, 225, 0.16);
+  --surface-border-strong: rgba(242, 236, 225, 0.5);
+  --surface-divider: rgba(242, 236, 225, 0.13);
+  --surface-blur: none;
+
+  --surface-shadow: none;
+  --surface-shadow-sm: none;
+  --inset-shadow: inset 0 0 0 1px rgba(242, 236, 225, 0.15);
+
+  --cta-bg: #f2ece1;
+  --cta-fg: #13110f;
+  --cta-shadow: none;
+
+  --nav-active-bg: #f2ece1;
+  --nav-active-fg: #13110f;
+  --nav-active-shadow: none;
+
+  --clay-peach-bg: rgba(226, 114, 78, 0.12);
+  --clay-peach-shadow: none;
+  --clay-lavender-bg: rgba(242, 236, 225, 0.06);
+  --clay-lavender-shadow: none;
+  --clay-mint-bg: rgba(114, 191, 150, 0.12);
+  --clay-mint-shadow: none;
+
+  --flip-card-bg: #0c0a08;
+  --flip-digit-bg: #1e1a16;
+  --specular-color: transparent;
+  --grain-opacity: 0.05;
+  --dropdown-bg: #1e1a16;
+}
+
+/* Editorial sharp book radii, double rules & kinetic typography */
+[data-style="editorial"] .astra-shell,
+[data-style="editorial"] .astra-panel,
+[data-style="editorial"] .astra-panel-strong,
+[data-style="editorial"] .astra-card,
+[data-style="editorial"] .astra-tile-peach,
+[data-style="editorial"] .astra-tile-lavender,
+[data-style="editorial"] .astra-tile-mint,
+[data-style="editorial"] .astra-flip-widget {
+  border-radius: 3px !important;
+}
+
+[data-style="editorial"] .astra-btn,
+[data-style="editorial"] .astra-inset,
+[data-style="editorial"] .astra-nav-active,
+[data-style="editorial"] .astra-squircle {
+  border-radius: 2px !important;
+  box-shadow: none;
+}
+
+[data-style="editorial"] .astra-card-interactive:hover {
+  transform: translateX(calc(var(--paradigm-shift) * 0.35));
+  border-color: var(--surface-border-strong);
+}
+
+.ed-double-rule {
+  border-top: 1px solid var(--surface-border-strong);
+  border-bottom: 1px solid var(--surface-border);
+  height: 4px;
+}
+
+.ed-kinetic-word {
+  transition: letter-spacing var(--dur-paradigm) var(--ease-motion), transform var(--dur-paradigm) var(--ease-motion), color var(--dur-fast) ease;
+}
+
+.ed-kinetic-word:hover {
+  letter-spacing: var(--paradigm-track);
+  font-style: italic;
+}
+
+.ed-choice-row {
+  border-top: 1px solid var(--surface-border);
+  transition: padding-left var(--dur-base) var(--ease-motion), background var(--dur-fast) ease, border-color var(--dur-fast) ease;
+}
+
+.ed-choice-row:hover:not(:disabled) {
+  padding-left: calc(12px + var(--paradigm-shift));
+  background: var(--surface-hover);
+}
+
+.ed-choice-row .ed-arrow {
+  transition: transform var(--dur-base) var(--ease-motion), opacity var(--dur-fast) ease;
+}
+
+.ed-choice-row:hover:not(:disabled) .ed-arrow {
+  transform: translateX(5px);
+  opacity: 1;
+}
+
+/* ============================================================================
+   8. ARCHITECTURAL GRID & PHYSICAL DECK · 建筑网格卡盒 (arch-deck · light / dark)
+   Edge-to-edge 1.5px structural ink borders, ZERO border radius, stark hover
+   inversion nav cells, Klein Blue & Archival Red accents, 3-layer card stack.
+   ============================================================================ */
+[data-style="arch-deck"][data-mode="light"] {
+  --text-primary: #111214;
+  --text-secondary: #4e4d48;
+  --text-muted: #78766f;
+
+  --brand: #1b4dff;
+  --brand-2: #0f38d4;
+  --brand-soft: rgba(27, 77, 255, 0.1);
+  --coral: #d92b2b;
+  --coral-soft: rgba(217, 43, 43, 0.1);
+  --accent: #1b4dff;
+  --accent-2: #d92b2b;
+  --accent-soft: rgba(27, 77, 255, 0.1);
+  --accent-glow: rgba(27, 77, 255, 0.18);
+
+  --success: #0d7a53;
+  --success-soft: rgba(13, 122, 83, 0.11);
+  --warning: #b5650d;
+  --warning-soft: rgba(181, 101, 13, 0.12);
+  --danger: #d92b2b;
+  --danger-soft: rgba(217, 43, 43, 0.11);
+
+  --paradigm-canvas: #f3f1eb;
+  --shell-bg: #f3f1eb;
+  --sidebar-bg: #f3f1eb;
+  --surface-bg: #fcfbf8;
+  --surface-bg-strong: #fcfbf8;
+  --surface-card: #fcfbf8;
+  --surface-hover: #eae7df;
+  --surface-inset: #ebe8e0;
+  --surface-border: #141518;
+  --surface-border-strong: #1b4dff;
+  --surface-divider: #141518;
+  --surface-blur: none;
+
+  --surface-shadow: none;
+  --surface-shadow-sm: none;
+  --inset-shadow: inset 0 0 0 1.5px #141518;
+
+  --cta-bg: #141518;
+  --cta-fg: #f8f7f3;
+  --cta-shadow: none;
+
+  --nav-active-bg: #141518;
+  --nav-active-fg: #f8f7f3;
+  --nav-active-shadow: none;
+
+  --clay-peach-bg: #f9ecea;
+  --clay-peach-shadow: none;
+  --clay-lavender-bg: #eaefff;
+  --clay-lavender-shadow: none;
+  --clay-mint-bg: #e7f4ee;
+  --clay-mint-shadow: none;
+
+  --flip-card-bg: #141518;
+  --flip-digit-bg: #26282e;
+  --specular-color: transparent;
+  --grain-opacity: 0.015;
+  --dropdown-bg: #fcfbf8;
+}
+
+[data-style="arch-deck"][data-mode="dark"] {
+  --text-primary: #f1efea;
+  --text-secondary: #a2a098;
+  --text-muted: #706e68;
+
+  --brand: #547aff;
+  --brand-2: #7695ff;
+  --brand-soft: rgba(84, 122, 255, 0.16);
+  --coral: #f25050;
+  --coral-soft: rgba(242, 80, 80, 0.16);
+  --accent: #547aff;
+  --accent-2: #f25050;
+  --accent-soft: rgba(84, 122, 255, 0.16);
+  --accent-glow: rgba(84, 122, 255, 0.24);
+
+  --success: #34d399;
+  --success-soft: rgba(52, 211, 153, 0.15);
+  --warning: #f5b642;
+  --warning-soft: rgba(245, 182, 66, 0.15);
+  --danger: #f25050;
+  --danger-soft: rgba(242, 80, 80, 0.16);
+
+  --paradigm-canvas: #111214;
+  --shell-bg: #111214;
+  --sidebar-bg: #111214;
+  --surface-bg: #181a1e;
+  --surface-bg-strong: #1e2025;
+  --surface-card: #181a1e;
+  --surface-hover: #22252b;
+  --surface-inset: #0d0e10;
+  --surface-border: rgba(241, 239, 234, 0.65);
+  --surface-border-strong: #547aff;
+  --surface-divider: rgba(241, 239, 234, 0.55);
+  --surface-blur: none;
+
+  --surface-shadow: none;
+  --surface-shadow-sm: none;
+  --inset-shadow: inset 0 0 0 1px rgba(241, 239, 234, 0.5);
+
+  --cta-bg: #f1efea;
+  --cta-fg: #111214;
+  --cta-shadow: none;
+
+  --nav-active-bg: #f1efea;
+  --nav-active-fg: #111214;
+  --nav-active-shadow: none;
+
+  --clay-peach-bg: rgba(242, 80, 80, 0.13);
+  --clay-peach-shadow: none;
+  --clay-lavender-bg: rgba(84, 122, 255, 0.13);
+  --clay-lavender-shadow: none;
+  --clay-mint-bg: rgba(52, 211, 153, 0.12);
+  --clay-mint-shadow: none;
+
+  --flip-card-bg: #08090a;
+  --flip-digit-bg: #1c1f25;
+  --specular-color: transparent;
+  --grain-opacity: 0.02;
+  --dropdown-bg: #181a1e;
+}
+
+/* Arch-Deck strict 0px architectural edges & stark mechanical snap */
+[data-style="arch-deck"] .astra-shell,
+[data-style="arch-deck"] .astra-panel,
+[data-style="arch-deck"] .astra-panel-strong,
+[data-style="arch-deck"] .astra-card,
+[data-style="arch-deck"] .astra-btn,
+[data-style="arch-deck"] .astra-inset,
+[data-style="arch-deck"] .astra-nav-active,
+[data-style="arch-deck"] .astra-squircle,
+[data-style="arch-deck"] .astra-tile-peach,
+[data-style="arch-deck"] .astra-tile-lavender,
+[data-style="arch-deck"] .astra-tile-mint,
+[data-style="arch-deck"] .astra-flip-widget {
+  border-radius: 0px !important;
+  box-shadow: none;
+}
+
+[data-style="arch-deck"] .astra-panel,
+[data-style="arch-deck"] .astra-panel-strong,
+[data-style="arch-deck"] .astra-card {
+  border-width: 1.5px;
+}
+
+.ar-nav-cell {
+  border-bottom: 1.5px solid var(--surface-divider);
+  transition: background var(--dur-fast) linear, color var(--dur-fast) linear;
+}
+
+.ar-nav-cell:hover,
+.ar-nav-cell.is-active {
+  background: var(--text-primary);
+  color: var(--paradigm-canvas);
+}
+
+.ar-stack-card {
+  background: var(--surface-bg);
+  border: 1.5px solid var(--surface-border);
+  transition: transform var(--dur-paradigm) var(--ease-motion), opacity var(--dur-base) ease;
+}
+
+.ar-stack-back-1 {
+  transform: rotate(calc(var(--deck-tilt) * -1)) translateY(6px);
+}
+
+.ar-stack-back-2 {
+  transform: rotate(calc(var(--deck-tilt) * 1.45)) translateY(12px);
+}
+
+.ar-stack-card.is-dealing {
+  transform: translate(26%, -14px) rotate(calc(var(--deck-tilt) * 3.5)) !important;
+  opacity: 0 !important;
+}
+
+@keyframes astra-deck-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(calc(var(--enter-y) * 1.4)) rotate(calc(var(--deck-tilt) * -1.4));
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+.ar-stack-enter {
+  animation: astra-deck-rise var(--dur-paradigm) var(--ease-motion) both;
+}
+
+[data-style="arch-deck"] .astra-card-interactive:hover {
+  transform: translate(calc(var(--hover-lift) * 0.7), calc(var(--hover-lift) * 0.7));
+  border-color: var(--brand);
+  box-shadow: 4px 4px 0 0 var(--surface-border);
+}
+
+/* ============================================================================
+   9. TOKYO TDC EXHIBITION · 东亚间白竖排 (tokyo-tdc · light / dark)
+   Millimeter coordinate paper, right vertical book-spine nav, "+" crop marks,
+   charged negative space (Ma), Shoji sliding mask & Hanko seal stamp.
+   ============================================================================ */
+[data-style="tokyo-tdc"][data-mode="light"] {
+  --text-primary: #1b1a18;
+  --text-secondary: #5c5951;
+  --text-muted: #8a867c;
+
+  --brand: #c43728;
+  --brand-2: #386655;
+  --brand-soft: rgba(196, 55, 40, 0.1);
+  --coral: #c43728;
+  --coral-soft: rgba(196, 55, 40, 0.11);
+  --accent: #c43728;
+  --accent-2: #386655;
+  --accent-soft: rgba(196, 55, 40, 0.1);
+  --accent-glow: rgba(196, 55, 40, 0.2);
+
+  --success: #386655;
+  --success-soft: rgba(56, 102, 85, 0.11);
+  --warning: #a86c1b;
+  --warning-soft: rgba(168, 108, 27, 0.12);
+  --danger: #c43728;
+  --danger-soft: rgba(196, 55, 40, 0.11);
+
+  --paradigm-canvas: #f6f4ee;
+  --shell-bg: rgba(246, 244, 238, 0.94);
+  --sidebar-bg: #fbf9f4;
+  --surface-bg: #fbf9f4;
+  --surface-bg-strong: #fbf9f4;
+  --surface-card: #fbf9f4;
+  --surface-hover: #f1eee6;
+  --surface-inset: #eeeae0;
+  --surface-border: rgba(27, 26, 24, 0.16);
+  --surface-border-strong: rgba(27, 26, 24, 0.48);
+  --surface-divider: rgba(27, 26, 24, 0.14);
+  --surface-blur: none;
+
+  --surface-shadow: 0 2px 12px -8px rgba(27, 26, 24, 0.12);
+  --surface-shadow-sm: none;
+  --inset-shadow: inset 0 0 0 1px rgba(27, 26, 24, 0.15);
+
+  --cta-bg: #1b1a18;
+  --cta-fg: #fbf9f4;
+  --cta-shadow: none;
+
+  --nav-active-bg: rgba(196, 55, 40, 0.1);
+  --nav-active-fg: #c43728;
+  --nav-active-shadow: none;
+
+  --clay-peach-bg: #f6eae6;
+  --clay-peach-shadow: none;
+  --clay-lavender-bg: #f0ede4;
+  --clay-lavender-shadow: none;
+  --clay-mint-bg: #e7f0eb;
+  --clay-mint-shadow: none;
+
+  --flip-card-bg: #1b1a18;
+  --flip-digit-bg: #2e2d29;
+  --specular-color: transparent;
+  --grain-opacity: 0.032;
+  --dropdown-bg: #fbf9f4;
+}
+
+[data-style="tokyo-tdc"][data-mode="dark"] {
+  --text-primary: #edeae1;
+  --text-secondary: #a19e93;
+  --text-muted: #747269;
+
+  --brand: #e05848;
+  --brand-2: #74ad97;
+  --brand-soft: rgba(224, 88, 72, 0.16);
+  --coral: #e05848;
+  --coral-soft: rgba(224, 88, 72, 0.16);
+  --accent: #e05848;
+  --accent-2: #74ad97;
+  --accent-soft: rgba(224, 88, 72, 0.16);
+  --accent-glow: rgba(224, 88, 72, 0.24);
+
+  --success: #74ad97;
+  --success-soft: rgba(116, 173, 151, 0.15);
+  --warning: #d9a14a;
+  --warning-soft: rgba(217, 161, 74, 0.15);
+  --danger: #e05848;
+  --danger-soft: rgba(224, 88, 72, 0.16);
+
+  --paradigm-canvas: #151614;
+  --shell-bg: rgba(21, 22, 20, 0.95);
+  --sidebar-bg: #1b1d1a;
+  --surface-bg: #1d1f1c;
+  --surface-bg-strong: #232622;
+  --surface-card: #1d1f1c;
+  --surface-hover: #252824;
+  --surface-inset: #131512;
+  --surface-border: rgba(237, 234, 225, 0.15);
+  --surface-border-strong: rgba(237, 234, 225, 0.44);
+  --surface-divider: rgba(237, 234, 225, 0.13);
+  --surface-blur: none;
+
+  --surface-shadow: none;
+  --surface-shadow-sm: none;
+  --inset-shadow: inset 0 0 0 1px rgba(237, 234, 225, 0.14);
+
+  --cta-bg: #edeae1;
+  --cta-fg: #151614;
+  --cta-shadow: none;
+
+  --nav-active-bg: rgba(224, 88, 72, 0.15);
+  --nav-active-fg: #e05848;
+  --nav-active-shadow: none;
+
+  --clay-peach-bg: rgba(224, 88, 72, 0.12);
+  --clay-peach-shadow: none;
+  --clay-lavender-bg: rgba(237, 234, 225, 0.05);
+  --clay-lavender-shadow: none;
+  --clay-mint-bg: rgba(116, 173, 151, 0.12);
+  --clay-mint-shadow: none;
+
+  --flip-card-bg: #0c0d0b;
+  --flip-digit-bg: #1e201d;
+  --specular-color: transparent;
+  --grain-opacity: 0.04;
+  --dropdown-bg: #1d1f1c;
+}
+
+/* Tokyo TDC millimeter coordinate paper & vertical spine styling */
+[data-style="tokyo-tdc"][data-ambient="on"] .astra-backdrop-layer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(120, 118, 108, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(120, 118, 108, 0.08) 1px, transparent 1px);
+  background-size: 36px 36px;
+  pointer-events: none;
+}
+
+[data-style="tokyo-tdc"] .astra-shell,
+[data-style="tokyo-tdc"] .astra-panel,
+[data-style="tokyo-tdc"] .astra-panel-strong,
+[data-style="tokyo-tdc"] .astra-card,
+[data-style="tokyo-tdc"] .astra-tile-peach,
+[data-style="tokyo-tdc"] .astra-tile-lavender,
+[data-style="tokyo-tdc"] .astra-tile-mint,
+[data-style="tokyo-tdc"] .astra-flip-widget {
+  border-radius: 2px !important;
+}
+
+[data-style="tokyo-tdc"] .astra-btn,
+[data-style="tokyo-tdc"] .astra-inset,
+[data-style="tokyo-tdc"] .astra-nav-active,
+[data-style="tokyo-tdc"] .astra-squircle {
+  border-radius: 2px !important;
+  box-shadow: none;
+}
+
+.tdc-vertical {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+.tdc-crop {
+  position: relative;
+}
+
+.tdc-crop::before,
+.tdc-crop::after {
+  content: "+";
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1;
+  color: var(--surface-border-strong);
+  pointer-events: none;
+}
+
+.tdc-crop::before {
+  top: -7px;
+  left: -5px;
+}
+
+.tdc-crop::after {
+  bottom: -7px;
+  right: -5px;
+}
+
+.tdc-crop:hover::before,
+.tdc-crop:hover::after {
+  color: var(--brand);
+}
+
+[data-style="tokyo-tdc"] .astra-card-interactive:hover {
+  transform: translateX(calc(var(--paradigm-shift) * 0.4));
+  border-color: var(--brand);
+}
+
+.tdc-shoji-veil {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--surface-bg) 0px,
+    var(--surface-bg) 22px,
+    var(--surface-inset) 22px,
+    var(--surface-inset) 23px
+  );
+  border: 1px solid var(--surface-border);
+  transition: transform var(--dur-paradigm) var(--ease-motion), opacity var(--dur-base) ease;
+  z-index: 5;
+}
+
+.tdc-shoji-veil.is-open {
+  transform: translateX(104%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+@keyframes astra-tdc-stamp {
+  0% {
+    transform: scale(var(--stamp-scale)) rotate(-14deg);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(0.95) rotate(-5deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(-6deg);
+    opacity: 1;
+  }
+}
+
+.tdc-stamp {
+  border: 2px solid var(--coral);
+  color: var(--coral);
+  animation: astra-tdc-stamp var(--dur-paradigm) var(--ease-motion) forwards;
+}
+
+.tdc-stamp.is-jade {
+  border-color: var(--success);
+  color: var(--success);
+}
+
+/* ============================================================================
+   10. STUDIO DUMBAR BROADSIDE · 动态海报与版记 (dumbar-poster · light / dark)
+   Bold cultural poster contrast, vivid DEMO vermilion (#E54819), zero sidebar,
+   slide-out Colophon art-book drawer & staggered kinetic syllable rhythm bands.
+   ============================================================================ */
+[data-style="dumbar-poster"][data-mode="light"] {
+  --text-primary: #141413;
+  --text-secondary: #52504a;
+  --text-muted: #807d75;
+
+  --brand: #e54819;
+  --brand-2: #141413;
+  --brand-soft: rgba(229, 72, 25, 0.12);
+  --coral: #e54819;
+  --coral-soft: rgba(229, 72, 25, 0.13);
+  --accent: #e54819;
+  --accent-2: #141413;
+  --accent-soft: rgba(229, 72, 25, 0.12);
+  --accent-glow: rgba(229, 72, 25, 0.24);
+
+  --success: #0f7651;
+  --success-soft: rgba(15, 118, 81, 0.12);
+  --warning: #b8690a;
+  --warning-soft: rgba(184, 105, 10, 0.13);
+  --danger: #d92d20;
+  --danger-soft: rgba(217, 45, 32, 0.12);
+
+  --paradigm-canvas: #efece6;
+  --dumbar-band-bg: #141413;
+  --dumbar-band-fg: #f5f2eb;
+  --shell-bg: #efece6;
+  --sidebar-bg: #e7e3db;
+  --surface-bg: #f8f6f1;
+  --surface-bg-strong: #f8f6f1;
+  --surface-card: #f8f6f1;
+  --surface-hover: #e5e1d8;
+  --surface-inset: #e4e0d8;
+  --surface-border: rgba(20, 20, 19, 0.24);
+  --surface-border-strong: #141413;
+  --surface-divider: rgba(20, 20, 19, 0.2);
+  --surface-blur: none;
+
+  --surface-shadow: none;
+  --surface-shadow-sm: none;
+  --inset-shadow: inset 0 0 0 1.5px rgba(20, 20, 19, 0.24);
+
+  --cta-bg: #e54819;
+  --cta-fg: #ffffff;
+  --cta-shadow: none;
+
+  --nav-active-bg: #141413;
+  --nav-active-fg: #f5f2eb;
+  --nav-active-shadow: none;
+
+  --clay-peach-bg: #fae6df;
+  --clay-peach-shadow: none;
+  --clay-lavender-bg: #e8e5de;
+  --clay-lavender-shadow: none;
+  --clay-mint-bg: #e2f1ea;
+  --clay-mint-shadow: none;
+
+  --flip-card-bg: #141413;
+  --flip-digit-bg: #292926;
+  --specular-color: transparent;
+  --grain-opacity: 0.025;
+  --dropdown-bg: #f8f6f1;
+}
+
+[data-style="dumbar-poster"][data-mode="dark"] {
+  --text-primary: #f2efe8;
+  --text-secondary: #a8a49b;
+  --text-muted: #76736c;
+
+  --brand: #ff5b29;
+  --brand-2: #f0ece3;
+  --brand-soft: rgba(255, 91, 41, 0.16);
+  --coral: #ff5b29;
+  --coral-soft: rgba(255, 91, 41, 0.17);
+  --accent: #ff5b29;
+  --accent-2: #f0ece3;
+  --accent-soft: rgba(255, 91, 41, 0.16);
+  --accent-glow: rgba(255, 91, 41, 0.26);
+
+  --success: #34d399;
+  --success-soft: rgba(52, 211, 153, 0.15);
+  --warning: #f5b642;
+  --warning-soft: rgba(245, 182, 66, 0.15);
+  --danger: #ff5b29;
+  --danger-soft: rgba(255, 91, 41, 0.18);
+
+  --paradigm-canvas: #111110;
+  --dumbar-band-bg: #f0ece3;
+  --dumbar-band-fg: #111110;
+  --shell-bg: #111110;
+  --sidebar-bg: #171715;
+  --surface-bg: #191917;
+  --surface-bg-strong: #20201d;
+  --surface-card: #191917;
+  --surface-hover: #242421;
+  --surface-inset: #0d0d0c;
+  --surface-border: rgba(242, 239, 232, 0.2);
+  --surface-border-strong: #f0ece3;
+  --surface-divider: rgba(242, 239, 232, 0.18);
+  --surface-blur: none;
+
+  --surface-shadow: none;
+  --surface-shadow-sm: none;
+  --inset-shadow: inset 0 0 0 1px rgba(242, 239, 232, 0.22);
+
+  --cta-bg: #ff5b29;
+  --cta-fg: #ffffff;
+  --cta-shadow: none;
+
+  --nav-active-bg: #f0ece3;
+  --nav-active-fg: #111110;
+  --nav-active-shadow: none;
+
+  --clay-peach-bg: rgba(255, 91, 41, 0.14);
+  --clay-peach-shadow: none;
+  --clay-lavender-bg: rgba(242, 239, 232, 0.06);
+  --clay-lavender-shadow: none;
+  --clay-mint-bg: rgba(52, 211, 153, 0.12);
+  --clay-mint-shadow: none;
+
+  --flip-card-bg: #080807;
+  --flip-digit-bg: #1f1f1c;
+  --specular-color: transparent;
+  --grain-opacity: 0.03;
+  --dropdown-bg: #191917;
+}
+
+/* Dumbar Broadside crisp poster edges, kinetic syllable bands & Colophon drawer */
+[data-style="dumbar-poster"] .astra-shell,
+[data-style="dumbar-poster"] .astra-panel,
+[data-style="dumbar-poster"] .astra-panel-strong,
+[data-style="dumbar-poster"] .astra-card,
+[data-style="dumbar-poster"] .astra-btn,
+[data-style="dumbar-poster"] .astra-inset,
+[data-style="dumbar-poster"] .astra-nav-active,
+[data-style="dumbar-poster"] .astra-squircle,
+[data-style="dumbar-poster"] .astra-tile-peach,
+[data-style="dumbar-poster"] .astra-tile-lavender,
+[data-style="dumbar-poster"] .astra-tile-mint,
+[data-style="dumbar-poster"] .astra-flip-widget {
+  border-radius: 2px !important;
+  box-shadow: none;
+}
+
+[data-style="dumbar-poster"] .astra-card-interactive:hover {
+  border-color: var(--surface-border-strong);
+  transform: translateX(calc(var(--paradigm-shift) * 0.45));
+}
+
+.dm-syllable-band {
+  transition: transform var(--dur-paradigm) var(--ease-motion), background var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+
+.dm-poster:hover .dm-band-even {
+  transform: translateX(var(--paradigm-shift));
+}
+
+.dm-poster:hover .dm-band-odd {
+  transform: translateX(calc(var(--paradigm-shift) * -1));
+}
+
+@keyframes astra-dm-beat {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(var(--paradigm-shift)); }
+}
+
+.dm-speaking .dm-band-even {
+  animation: astra-dm-beat calc(460ms / var(--anim-speed)) ease-in-out infinite;
+}
+
+.dm-speaking .dm-band-odd {
+  animation: astra-dm-beat calc(460ms / var(--anim-speed)) ease-in-out calc(120ms / var(--anim-speed)) infinite reverse;
+}
+
+.dm-colophon-backdrop {
+  transition: opacity var(--dur-base) ease;
+}
+
+.dm-colophon-drawer {
+  background: var(--dumbar-band-bg);
+  color: var(--dumbar-band-fg);
+  transition: transform var(--dur-paradigm) var(--ease-motion);
+}
+
+/* ============================================================================
+   11. CONTEMPORARY SONG CELADON · 当代宋瓷天青 (song-celadon · light / dark)
+   Moon-white silk paper, Ru-ware celadon mist wash, solitary vermilion dot,
+   soft floating white porcelain panels & calm "boat on still water" motion.
+   ============================================================================ */
+[data-style="song-celadon"][data-mode="light"] {
+  --text-primary: #1e2324;
+  --text-secondary: #5a6365;
+  --text-muted: #8a9496;
+
+  --brand: #5f8489;
+  --brand-2: #7fa2a7;
+  --brand-soft: rgba(114, 152, 157, 0.14);
+  --coral: #c43d2c;
+  --coral-soft: rgba(196, 61, 44, 0.1);
+  --accent: #5f8489;
+  --accent-2: #c43d2c;
+  --accent-soft: rgba(114, 152, 157, 0.15);
+  --accent-glow: rgba(130, 168, 173, 0.34);
+
+  --success: #46786a;
+  --success-soft: rgba(70, 120, 106, 0.13);
+  --warning: #ad7b36;
+  --warning-soft: rgba(173, 123, 54, 0.12);
+  --danger: #c43d2c;
+  --danger-soft: rgba(196, 61, 44, 0.11);
+
+  --paradigm-canvas:
+    radial-gradient(ellipse 62% 54% at 24% 38%, rgba(188, 212, 214, 0.36), transparent 66%),
+    radial-gradient(ellipse 46% 42% at 86% 24%, rgba(202, 222, 224, 0.28), transparent 64%),
+    linear-gradient(180deg, #f6f5f0 0%, #f1f0ea 100%);
+  --celadon-mist: rgba(176, 206, 209, 0.44);
+  --celadon-mist-edge: rgba(130, 166, 170, 0.24);
+  --shell-bg: transparent;
+  --sidebar-bg: rgba(248, 247, 243, 0.78);
+  --surface-bg: rgba(255, 255, 253, 0.86);
+  --surface-bg-strong: rgba(255, 255, 253, 0.96);
+  --surface-card: rgba(255, 255, 253, 0.82);
+  --surface-hover: rgba(226, 236, 237, 0.56);
+  --surface-inset: rgba(228, 234, 234, 0.45);
+  --surface-border: rgba(30, 35, 36, 0.1);
+  --surface-border-strong: rgba(95, 132, 137, 0.38);
+  --surface-divider: rgba(30, 35, 36, 0.11);
+  --surface-blur: blur(18px);
+
+  --surface-shadow: 0 22px 48px -26px rgba(40, 62, 66, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --surface-shadow-sm: 0 10px 26px -18px rgba(40, 62, 66, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --inset-shadow: inset 0 1px 2px rgba(30, 45, 48, 0.06);
+
+  --cta-bg: #232a2c;
+  --cta-fg: #f6f5f0;
+  --cta-shadow: 0 10px 24px -12px rgba(35, 42, 44, 0.36);
+
+  --nav-active-bg: rgba(196, 217, 219, 0.46);
+  --nav-active-fg: #1e2324;
+  --nav-active-shadow: none;
+
+  --clay-peach-bg: rgba(238, 224, 218, 0.62);
+  --clay-peach-shadow: none;
+  --clay-lavender-bg: rgba(214, 228, 230, 0.55);
+  --clay-lavender-shadow: none;
+  --clay-mint-bg: rgba(216, 234, 228, 0.58);
+  --clay-mint-shadow: none;
+
+  --flip-card-bg: #202729;
+  --flip-digit-bg: rgba(255, 255, 255, 0.1);
+  --specular-color: rgba(255, 255, 255, 0.35);
+  --grain-opacity: 0.03;
+  --dropdown-bg: #faf9f5;
+}
+
+[data-style="song-celadon"][data-mode="dark"] {
+  --text-primary: #ebefee;
+  --text-secondary: #9eacae;
+  --text-muted: #6f7d80;
+
+  --brand: #8eb6ba;
+  --brand-2: #6e989c;
+  --brand-soft: rgba(142, 182, 186, 0.15);
+  --coral: #dc5b4a;
+  --coral-soft: rgba(220, 91, 74, 0.16);
+  --accent: #8eb6ba;
+  --accent-2: #dc5b4a;
+  --accent-soft: rgba(142, 182, 186, 0.15);
+  --accent-glow: rgba(142, 182, 186, 0.28);
+
+  --success: #79b8a3;
+  --success-soft: rgba(121, 184, 163, 0.15);
+  --warning: #d9a962;
+  --warning-soft: rgba(217, 169, 98, 0.15);
+  --danger: #dc5b4a;
+  --danger-soft: rgba(220, 91, 74, 0.16);
+
+  --paradigm-canvas:
+    radial-gradient(ellipse 60% 52% at 24% 38%, rgba(88, 128, 134, 0.18), transparent 65%),
+    radial-gradient(ellipse 46% 42% at 86% 22%, rgba(95, 132, 137, 0.14), transparent 64%),
+    linear-gradient(180deg, #131718 0%, #101415 100%);
+  --celadon-mist: rgba(142, 182, 186, 0.22);
+  --celadon-mist-edge: rgba(142, 182, 186, 0.28);
+  --shell-bg: transparent;
+  --sidebar-bg: rgba(22, 27, 28, 0.86);
+  --surface-bg: rgba(26, 32, 34, 0.84);
+  --surface-bg-strong: rgba(28, 35, 37, 0.96);
+  --surface-card: rgba(26, 32, 34, 0.8);
+  --surface-hover: rgba(142, 182, 186, 0.12);
+  --surface-inset: rgba(16, 20, 21, 0.72);
+  --surface-border: rgba(235, 239, 238, 0.1);
+  --surface-border-strong: rgba(142, 182, 186, 0.36);
+  --surface-divider: rgba(235, 239, 238, 0.1);
+  --surface-blur: blur(18px);
+
+  --surface-shadow: 0 24px 48px -24px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --surface-shadow-sm: 0 12px 26px -16px rgba(0, 0, 0, 0.5);
+  --inset-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.45);
+
+  --cta-bg: #d9e6e7;
+  --cta-fg: #121718;
+  --cta-shadow: none;
+
+  --nav-active-bg: rgba(142, 182, 186, 0.18);
+  --nav-active-fg: #ebefee;
+  --nav-active-shadow: none;
+
+  --clay-peach-bg: rgba(220, 91, 74, 0.12);
+  --clay-peach-shadow: none;
+  --clay-lavender-bg: rgba(142, 182, 186, 0.12);
+  --clay-lavender-shadow: none;
+  --clay-mint-bg: rgba(121, 184, 163, 0.12);
+  --clay-mint-shadow: none;
+
+  --flip-card-bg: #0c0f10;
+  --flip-digit-bg: rgba(255, 255, 255, 0.08);
+  --specular-color: rgba(255, 255, 255, 0.08);
+  --grain-opacity: 0.038;
+  --dropdown-bg: #1a2022;
+}
+
+[data-style="song-celadon"] .astra-panel,
+[data-style="song-celadon"] .astra-panel-strong,
+[data-style="song-celadon"] .astra-card {
+  border-radius: 14px !important;
+}
+
+.celadon-porcelain-card {
+  background: var(--surface-bg);
+  border: 1px solid var(--surface-border);
+  border-radius: 14px;
+  box-shadow: var(--surface-shadow);
+  backdrop-filter: blur(18px);
+  transition: transform calc(460ms / var(--anim-speed)) cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow calc(460ms / var(--anim-speed)) cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.celadon-porcelain-card:hover {
+  transform: translateY(calc(var(--hover-lift) * 0.85));
+}
+
+@keyframes astra-brush-draw {
+  from {
+    stroke-dashoffset: 320;
+    opacity: 0.3;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 0.85;
+  }
+}
+
+.celadon-brush-path {
+  stroke-dasharray: 320;
+  animation: astra-brush-draw calc(820ms / var(--anim-speed)) cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.celadon-choice {
+  position: relative;
+  border-bottom: 1px solid var(--surface-divider);
+  transition: background calc(420ms / var(--anim-speed)) cubic-bezier(0.16, 1, 0.3, 1),
+    padding-left calc(420ms / var(--anim-speed)) cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow calc(420ms / var(--anim-speed)) cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.celadon-choice:hover:not(:disabled),
+.celadon-choice.is-mist {
+  background: radial-gradient(ellipse 72% 95% at 28% 50%, var(--celadon-mist) 0%, rgba(176, 206, 209, 0.14) 62%, transparent 100%);
+  box-shadow: none;
+  padding-left: calc(10px + var(--paradigm-shift) * 0.45);
+}
+
+.celadon-choice.is-correct {
+  background: linear-gradient(90deg, var(--success-soft) 0%, transparent 100%);
+  border-bottom-color: var(--success);
+}
+
+.celadon-choice.is-wrong {
+  background: linear-gradient(90deg, var(--danger-soft) 0%, transparent 100%);
+  border-bottom-color: var(--danger);
+}
+
+@keyframes astra-celadon-drift {
+  from {
+    opacity: 0;
+    transform: translateY(calc(var(--enter-y) * 0.9));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.celadon-enter {
+  animation: astra-celadon-drift calc(460ms / var(--anim-speed)) cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+/* ============================================================================
+   12. A24 / MUBI CINEMA MONOGRAPH · 独立电影画廊志 (cinema-monograph · dark / light)
+   2.39:1 anamorphic letterbox frame, directional theater spotlight cone,
+   35mm grain, Kodak crimson REC dot, subtitle choice bars & bottom filmstrip.
+   ============================================================================ */
+[data-style="cinema-monograph"][data-mode="dark"] {
+  --text-primary: #f4f3ef;
+  --text-secondary: #a1a2a8;
+  --text-muted: #686a72;
+
+  --brand: #f4f3ef;
+  --brand-2: #e0382f;
+  --brand-soft: rgba(244, 243, 239, 0.1);
+  --coral: #e0382f;
+  --coral-soft: rgba(224, 56, 47, 0.16);
+  --accent: #f4f3ef;
+  --accent-2: #e0382f;
+  --accent-soft: rgba(244, 243, 239, 0.1);
+  --accent-glow: rgba(255, 255, 255, 0.18);
+
+  --success: #52c997;
+  --success-soft: rgba(82, 201, 151, 0.15);
+  --warning: #e5ad48;
+  --warning-soft: rgba(229, 173, 72, 0.15);
+  --danger: #e0382f;
+  --danger-soft: rgba(224, 56, 47, 0.17);
+
+  --paradigm-canvas: #09090b;
+  --cinema-cone: radial-gradient(ellipse 46% 62% at 50% -4%, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.03) 48%, transparent 74%);
+  --shell-bg: #09090b;
+  --sidebar-bg: #0c0c0f;
+  --surface-bg: rgba(18, 18, 22, 0.88);
+  --surface-bg-strong: #131317;
+  --surface-card: rgba(22, 22, 27, 0.78);
+  --surface-hover: rgba(255, 255, 255, 0.075);
+  --surface-inset: rgba(255, 255, 255, 0.04);
+  --surface-border: rgba(255, 255, 255, 0.13);
+  --surface-border-strong: rgba(255, 255, 255, 0.34);
+  --surface-divider: rgba(255, 255, 255, 0.13);
+  --surface-blur: blur(16px);
+
+  --surface-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.88);
+  --surface-shadow-sm: none;
+  --inset-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.11);
+
+  --cta-bg: #f4f3ef;
+  --cta-fg: #09090b;
+  --cta-shadow: none;
+
+  --nav-active-bg: rgba(255, 255, 255, 0.12);
+  --nav-active-fg: #ffffff;
+  --nav-active-shadow: none;
+
+  --clay-peach-bg: rgba(224, 56, 47, 0.11);
+  --clay-peach-shadow: none;
+  --clay-lavender-bg: rgba(255, 255, 255, 0.05);
+  --clay-lavender-shadow: none;
+  --clay-mint-bg: rgba(82, 201, 151, 0.11);
+  --clay-mint-shadow: none;
+
+  --flip-card-bg: #050507;
+  --flip-digit-bg: rgba(255, 255, 255, 0.08);
+  --specular-color: rgba(255, 255, 255, 0.09);
+  --grain-opacity: 0.058;
+  --dropdown-bg: #131317;
+}
+
+[data-style="cinema-monograph"][data-mode="light"] {
+  --text-primary: #121214;
+  --text-secondary: #56575e;
+  --text-muted: #8a8b94;
+
+  --brand: #121214;
+  --brand-2: #d62f26;
+  --brand-soft: rgba(18, 18, 20, 0.08);
+  --coral: #d62f26;
+  --coral-soft: rgba(214, 47, 38, 0.11);
+  --accent: #121214;
+  --accent-2: #d62f26;
+  --accent-soft: rgba(18, 18, 20, 0.08);
+  --accent-glow: rgba(18, 18, 20, 0.16);
+
+  --success: #167a54;
+  --success-soft: rgba(22, 122, 84, 0.11);
+  --warning: #b26e12;
+  --warning-soft: rgba(178, 110, 18, 0.12);
+  --danger: #d62f26;
+  --danger-soft: rgba(214, 47, 38, 0.11);
+
+  --paradigm-canvas: #f7f6f2;
+  --cinema-cone: radial-gradient(ellipse 48% 58% at 50% -6%, rgba(255, 255, 255, 0.92), rgba(247, 246, 242, 0.1) 54%, transparent 76%);
+  --shell-bg: #f7f6f2;
+  --sidebar-bg: #f1efe9;
+  --surface-bg: #ffffff;
+  --surface-bg-strong: #ffffff;
+  --surface-card: #ffffff;
+  --surface-hover: rgba(18, 18, 20, 0.045);
+  --surface-inset: #eeede7;
+  --surface-border: rgba(18, 18, 20, 0.14);
+  --surface-border-strong: rgba(18, 18, 20, 0.42);
+  --surface-divider: rgba(18, 18, 20, 0.14);
+  --surface-blur: none;
+
+  --surface-shadow: 0 18px 42px -28px rgba(0, 0, 0, 0.18);
+  --surface-shadow-sm: none;
+  --inset-shadow: inset 0 0 0 1px rgba(18, 18, 20, 0.13);
+
+  --cta-bg: #121214;
+  --cta-fg: #f7f6f2;
+  --cta-shadow: none;
+
+  --nav-active-bg: rgba(18, 18, 20, 0.09);
+  --nav-active-fg: #121214;
+  --nav-active-shadow: none;
+
+  --clay-peach-bg: rgba(214, 47, 38, 0.08);
+  --clay-peach-shadow: none;
+  --clay-lavender-bg: rgba(18, 18, 20, 0.04);
+  --clay-lavender-shadow: none;
+  --clay-mint-bg: rgba(22, 122, 84, 0.08);
+  --clay-mint-shadow: none;
+
+  --flip-card-bg: #121214;
+  --flip-digit-bg: #26262a;
+  --specular-color: transparent;
+  --grain-opacity: 0.032;
+  --dropdown-bg: #ffffff;
+}
+
+[data-style="cinema-monograph"] .astra-panel,
+[data-style="cinema-monograph"] .astra-panel-strong,
+[data-style="cinema-monograph"] .astra-card,
+[data-style="cinema-monograph"] .astra-btn,
+[data-style="cinema-monograph"] .astra-inset {
+  border-radius: 4px !important;
+}
+
+.cinema-spotlight {
+  background-image: var(--cinema-cone);
+}
+
+.cinema-ticks {
+  height: 12px;
+  background-image:
+    repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 10px),
+    repeating-linear-gradient(90deg, currentColor 0 1.5px, transparent 1.5px 50px);
+  background-size: 100% 6px, 100% 12px;
+  background-position: left bottom, left bottom;
+  background-repeat: no-repeat;
+  opacity: 0.42;
+}
+
+.cinema-sub-choice {
+  border: 1px solid transparent;
+  border-radius: 6px;
+  transition: background var(--dur-base) ease, border-color var(--dur-base) ease, opacity var(--dur-base) ease;
+}
+
+.cinema-sub-choice:hover:not(:disabled) {
+  background: var(--surface-hover);
+  border-color: var(--surface-border);
+}
+
+@keyframes astra-rec-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.88); }
+}
+
+.cinema-rec-dot {
+  animation: astra-rec-pulse calc(1800ms / var(--anim-speed)) ease-in-out infinite;
+  box-shadow: 0 0 10px var(--coral);
+}
+
+@keyframes astra-cinema-dissolve {
+  from {
+    opacity: 0;
+    filter: blur(3px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0px);
+  }
+}
+
+.cinema-dissolve {
+  animation: astra-cinema-dissolve calc(420ms / var(--anim-speed)) var(--ease-motion) backwards;
+}
+
+.cinema-contact-frame {
+  position: relative;
+  padding-top: 22px !important;
+  transition: transform var(--dur-base) var(--ease-motion), border-color var(--dur-base) ease, background var(--dur-base) ease;
+}
+
+.cinema-contact-frame:hover {
+  transform: translateY(calc(var(--hover-lift) * 0.9));
+  border-color: var(--surface-border-strong) !important;
+}
+
+.cinema-sub-choice:hover:not(:disabled) {
+  transform: translateX(calc(var(--paradigm-shift) * 0.35));
+}
+
+@keyframes astra-cinema-beam {
+  0% {
+    opacity: 0.65;
+    transform: translateY(calc(var(--enter-y) * 0.5));
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cinema-spotlight {
+  animation: astra-cinema-beam calc(520ms / var(--anim-speed)) var(--ease-motion) both;
+}
+
+.cinema-contact-frame::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: 12px;
+  right: 12px;
+  height: 5px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--surface-border-strong) 0px,
+    var(--surface-border-strong) 7px,
+    transparent 7px,
+    transparent 13px
+  );
+  opacity: 0.42;
+  pointer-events: none;
+}
+
+/* ============================================================================
+   13. NOTHING × DAYLIGHT LIVEPAPER · 墨水点阵极简 (livepaper-dot · light / dark)
+   Matte e-ink alabaster stock, carbon typography, surgical Nothing Signal Red
+   (#D71921), 5×7 dot-matrix numeric readouts & circular monochrome dot rail.
+   ============================================================================ */
+[data-style="livepaper-dot"][data-mode="light"] {
+  --text-primary: #141414;
+  --text-secondary: #52514d;
+  --text-muted: #84827b;
+
+  --brand: #d71921;
+  --brand-2: #141414;
+  --brand-soft: rgba(215, 25, 33, 0.1);
+  --coral: #d71921;
+  --coral-soft: rgba(215, 25, 33, 0.11);
+  --accent: #d71921;
+  --accent-2: #141414;
+  --accent-soft: rgba(215, 25, 33, 0.1);
+  --accent-glow: rgba(215, 25, 33, 0.22);
+
+  --success: #167954;
+  --success-soft: rgba(22, 121, 84, 0.11);
+  --warning: #b36b09;
+  --warning-soft: rgba(179, 107, 9, 0.12);
+  --danger: #d71921;
+  --danger-soft: rgba(215, 25, 33, 0.12);
+
+  --paradigm-canvas: #f1f0ea;
+  --shell-bg: #f1f0ea;
+  --sidebar-bg: #eae8e0;
+  --surface-bg: #faf9f5;
+  --surface-bg-strong: #faf9f5;
+  --surface-card: #faf9f5;
+  --surface-hover: #eeece4;
+  --surface-inset: #e7e5dd;
+  --surface-border: rgba(20, 20, 20, 0.14);
+  --surface-border-strong: #141414;
+  --surface-divider: rgba(20, 20, 20, 0.12);
+  --surface-blur: none;
+
+  --surface-shadow: none;
+  --surface-shadow-sm: none;
+  --inset-shadow: inset 0 0 0 1px rgba(20, 20, 20, 0.14);
+
+  --cta-bg: #141414;
+  --cta-fg: #faf9f5;
+  --cta-shadow: none;
+
+  --nav-active-bg: #141414;
+  --nav-active-fg: #faf9f5;
+  --nav-active-shadow: none;
+
+  --clay-peach-bg: #f7eae9;
+  --clay-peach-shadow: none;
+  --clay-lavender-bg: #eceae3;
+  --clay-lavender-shadow: none;
+  --clay-mint-bg: #e8f2ec;
+  --clay-mint-shadow: none;
+
+  --flip-card-bg: #141414;
+  --flip-digit-bg: #262626;
+  --specular-color: transparent;
+  --grain-opacity: 0.036;
+  --dropdown-bg: #faf9f5;
+}
+
+[data-style="livepaper-dot"][data-mode="dark"] {
+  --text-primary: #f2f2ee;
+  --text-secondary: #9c9c96;
+  --text-muted: #6c6c67;
+
+  --brand: #ee2b34;
+  --brand-2: #f2f2ee;
+  --brand-soft: rgba(238, 43, 52, 0.16);
+  --coral: #ee2b34;
+  --coral-soft: rgba(238, 43, 52, 0.17);
+  --accent: #ee2b34;
+  --accent-2: #f2f2ee;
+  --accent-soft: rgba(238, 43, 52, 0.16);
+  --accent-glow: rgba(238, 43, 52, 0.28);
+
+  --success: #34d399;
+  --success-soft: rgba(52, 211, 153, 0.15);
+  --warning: #f5b642;
+  --warning-soft: rgba(245, 182, 66, 0.15);
+  --danger: #ee2b34;
+  --danger-soft: rgba(238, 43, 52, 0.18);
+
+  --paradigm-canvas: #0f1011;
+  --shell-bg: #0f1011;
+  --sidebar-bg: #141517;
+  --surface-bg: #18191b;
+  --surface-bg-strong: #1f2023;
+  --surface-card: #18191b;
+  --surface-hover: #222327;
+  --surface-inset: #101113;
+  --surface-border: rgba(242, 242, 238, 0.14);
+  --surface-border-strong: rgba(242, 242, 238, 0.55);
+  --surface-divider: rgba(242, 242, 238, 0.12);
+  --surface-blur: none;
+
+  --surface-shadow: none;
+  --surface-shadow-sm: none;
+  --inset-shadow: inset 0 0 0 1px rgba(242, 242, 238, 0.14);
+
+  --cta-bg: #f2f2ee;
+  --cta-fg: #0f1011;
+  --cta-shadow: none;
+
+  --nav-active-bg: #f2f2ee;
+  --nav-active-fg: #0f1011;
+  --nav-active-shadow: none;
+
+  --clay-peach-bg: rgba(238, 43, 52, 0.13);
+  --clay-peach-shadow: none;
+  --clay-lavender-bg: rgba(242, 242, 238, 0.05);
+  --clay-lavender-shadow: none;
+  --clay-mint-bg: rgba(52, 211, 153, 0.12);
+  --clay-mint-shadow: none;
+
+  --flip-card-bg: #08090a;
+  --flip-digit-bg: #1c1d20;
+  --specular-color: transparent;
+  --grain-opacity: 0.04;
+  --dropdown-bg: #18191b;
+}
+
+[data-style="livepaper-dot"][data-ambient="on"] .astra-backdrop-layer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(125, 124, 118, 0.22) 1px, transparent 1px);
+  background-size: 16px 16px;
+  pointer-events: none;
+}
+
+[data-style="livepaper-dot"] .astra-panel,
+[data-style="livepaper-dot"] .astra-panel-strong,
+[data-style="livepaper-dot"] .astra-card {
+  border-radius: 20px !important;
+}
+
+[data-style="livepaper-dot"] .astra-btn,
+[data-style="livepaper-dot"] .astra-inset {
+  border-radius: 14px !important;
+}
+
+@keyframes astra-eink-settle {
+  0% {
+    opacity: 0.16;
+    filter: contrast(1.32);
+    transform: translateY(calc(var(--enter-y) * 0.4));
+  }
+  38% {
+    opacity: 0.88;
+    filter: contrast(1.1);
+  }
+  100% {
+    opacity: 1;
+    filter: contrast(1);
+    transform: translateY(0);
+  }
+}
+
+.livepaper-settle {
+  animation: astra-eink-settle calc(300ms / var(--anim-speed)) cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+@keyframes astra-dot-pop {
+  0% { opacity: 0; transform: scale(0.45); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.livepaper-ring-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: astra-dot-pop calc(240ms / var(--anim-speed)) var(--ease-motion) both;
+}
+
+@keyframes astra-led-breathe {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.42; }
+}
+
+.livepaper-led-pulse {
+  animation: astra-dot-pop calc(240ms / var(--anim-speed)) var(--ease-motion) both,
+    astra-led-breathe calc(1800ms / var(--anim-speed)) ease-in-out calc(300ms / var(--anim-speed)) infinite;
+}
+
+[data-style="livepaper-dot"] .astra-card-interactive:hover {
+  border-color: var(--surface-border-strong);
+  transform: translateY(calc(var(--hover-lift) * 0.65));
+}
+
+/* ============================================================================
+   14. ARKNIGHTS: ENDFIELD PROTOCOL · 终末地工业终端 (endfield-protocol · dark / light)
+   Airy Neo-Industrial Tactical Protocol: Cold Carbon Black / Cold Lab White,
+   pure Endfield Engineering Signal Yellow (#FFE600), DIN Next LT Pro light-to-medium
+   hierarchy, 45° chamfered cuts, L-brackets, 170ms mechanical shutter & laser scan.
+   ============================================================================ */
+[data-style="endfield-protocol"][data-mode="dark"] {
+  --text-primary: #eef0f3;
+  --text-secondary: #9ba3ae;
+  --text-muted: #646c77;
+
+  --brand: #ffe600;
+  --brand-2: #56c2ff;
+  --brand-soft: rgba(255, 230, 0, 0.14);
+  --coral: #ff4d42;
+  --coral-soft: rgba(255, 77, 66, 0.14);
+  --accent: #ffe600;
+  --accent-2: #56c2ff;
+  --accent-soft: rgba(255, 230, 0, 0.14);
+  --accent-glow: rgba(255, 230, 0, 0.24);
+
+  --success: #32d5a4;
+  --success-soft: rgba(50, 213, 164, 0.13);
+  --warning: #ffe600;
+  --warning-soft: rgba(255, 230, 0, 0.15);
+  --danger: #ff4d42;
+  --danger-soft: rgba(255, 77, 66, 0.14);
+
+  --paradigm-canvas: #0b0c0e;
+  --ef-yellow: #ffe600;
+  --ef-yellow-text: #ffe600;
+  --ef-yellow-ink: #0b0c0e;
+  --ef-cyan: #56c2ff;
+  --ef-watermark: rgba(255, 255, 255, 0.025);
+  --shell-bg: #0b0c0e;
+  --sidebar-bg: rgba(16, 18, 21, 0.88);
+  --surface-bg: rgba(20, 22, 26, 0.62);
+  --surface-bg-strong: #15171b;
+  --surface-card: rgba(22, 24, 29, 0.72);
+  --surface-hover: rgba(255, 255, 255, 0.048);
+  --surface-inset: rgba(12, 14, 17, 0.78);
+  --surface-border: rgba(238, 240, 243, 0.12);
+  --surface-border-strong: rgba(238, 240, 243, 0.3);
+  --surface-divider: rgba(238, 240, 243, 0.11);
+  --surface-blur: blur(12px);
+
+  --surface-shadow: none;
+  --surface-shadow-sm: none;
+  --inset-shadow: inset 0 0 0 1px rgba(238, 240, 243, 0.12);
+
+  --cta-bg: #ffe600;
+  --cta-fg: #0b0c0e;
+  --cta-shadow: none;
+
+  --nav-active-bg: #ffe600;
+  --nav-active-fg: #0b0c0e;
+  --nav-active-shadow: none;
+
+  --clay-peach-bg: rgba(255, 77, 66, 0.11);
+  --clay-peach-shadow: none;
+  --clay-lavender-bg: rgba(255, 230, 0, 0.08);
+  --clay-lavender-shadow: none;
+  --clay-mint-bg: rgba(50, 213, 164, 0.11);
+  --clay-mint-shadow: none;
+
+  --flip-card-bg: #08090b;
+  --flip-digit-bg: #17191e;
+  --specular-color: rgba(255, 230, 0, 0.08);
+  --grain-opacity: 0.025;
+  --dropdown-bg: #15171b;
+}
+
+[data-style="endfield-protocol"][data-mode="light"] {
+  --text-primary: #141518;
+  --text-secondary: #484e58;
+  --text-muted: #767e8c;
+
+  --brand: #141518;
+  --brand-2: #0077cc;
+  --brand-soft: rgba(255, 230, 0, 0.38);
+  --coral: #e03c28;
+  --coral-soft: rgba(224, 60, 40, 0.11);
+  --accent: #141518;
+  --accent-2: #0077cc;
+  --accent-soft: rgba(255, 230, 0, 0.34);
+  --accent-glow: rgba(255, 230, 0, 0.45);
+
+  --success: #0d8a61;
+  --success-soft: rgba(13, 138, 97, 0.11);
+  --warning: #b07400;
+  --warning-soft: rgba(255, 230, 0, 0.35);
+  --danger: #e03c28;
+  --danger-soft: rgba(224, 60, 40, 0.11);
+
+  --paradigm-canvas: #f1f2f4;
+  --ef-yellow: #ffe600;
+  --ef-yellow-text: #8c6200;
+  --ef-yellow-ink: #141518;
+  --ef-monolith: #141518;
+  --ef-monolith-fg: #f4f5f7;
+  --ef-monolith-muted: #8b93a0;
+  --ef-cyan: #0082d6;
+  --ef-watermark: rgba(20, 21, 24, 0.036);
+  --shell-bg: #f1f2f4;
+  --sidebar-bg: #e7e9ed;
+  --surface-bg: #ffffff;
+  --surface-bg-strong: #ffffff;
+  --surface-card: #ffffff;
+  --surface-hover: #e8eaef;
+  --surface-inset: #e4e7ec;
+  --surface-border: rgba(20, 21, 24, 0.15);
+  --surface-border-strong: #141518;
+  --surface-divider: rgba(20, 21, 24, 0.14);
+  --surface-blur: none;
+
+  --surface-shadow: none;
+  --surface-shadow-sm: none;
+  --inset-shadow: inset 0 0 0 1px rgba(20, 21, 24, 0.16);
+
+  --cta-bg: #ffe600;
+  --cta-fg: #141518;
+  --cta-shadow: none;
+
+  --nav-active-bg: #141518;
+  --nav-active-fg: #ffe600;
+  --nav-active-shadow: none;
+
+  --clay-peach-bg: rgba(224, 60, 40, 0.08);
+  --clay-peach-shadow: none;
+  --clay-lavender-bg: rgba(255, 230, 0, 0.24);
+  --clay-lavender-shadow: none;
+  --clay-mint-bg: rgba(13, 138, 97, 0.09);
+  --clay-mint-shadow: none;
+
+  --flip-card-bg: #141518;
+  --flip-digit-bg: #24272e;
+  --specular-color: transparent;
+  --grain-opacity: 0.018;
+  --dropdown-bg: #ffffff;
+}
+
+[data-style="endfield-protocol"][data-mode="dark"] {
+  --ef-monolith: #060708;
+  --ef-monolith-fg: #f1f3f6;
+  --ef-monolith-muted: #76808f;
+}
+
+[data-style="endfield-protocol"] {
+  --font-display: "DIN Next LT Pro", "Bahnschrift", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Mono", "Consolas", "Microsoft YaHei UI", ui-monospace, monospace;
+}
+
+/* Endfield CAD Blueprint Drafting Grid */
+[data-style="endfield-protocol"][data-ambient="on"] .astra-backdrop-layer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(20, 24, 32, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 24, 32, 0.055) 1px, transparent 1px),
+    radial-gradient(rgba(20, 24, 32, 0.14) 1px, transparent 1px);
+  background-size: 64px 64px, 64px 64px, 64px 64px;
+  background-position: 0 0, 0 0, -0.5px -0.5px;
+  pointer-events: none;
+}
+
+[data-style="endfield-protocol"][data-mode="dark"][data-ambient="on"] .astra-backdrop-layer::after {
+  background-image:
+    linear-gradient(to right, rgba(238, 240, 243, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(238, 240, 243, 0.045) 1px, transparent 1px),
+    radial-gradient(rgba(255, 230, 0, 0.16) 1px, transparent 1px);
+}
+
+[data-style="endfield-protocol"] .astra-shell,
+[data-style="endfield-protocol"] .astra-panel,
+[data-style="endfield-protocol"] .astra-panel-strong,
+[data-style="endfield-protocol"] .astra-card,
+[data-style="endfield-protocol"] .astra-btn,
+[data-style="endfield-protocol"] .astra-inset,
+[data-style="endfield-protocol"] .astra-nav-active {
+  border-radius: 0px !important;
+  box-shadow: none;
+}
+
+[data-style="endfield-protocol"] .astra-card-interactive:hover {
+  border-color: var(--surface-border-strong);
+  transform: translateX(calc(var(--paradigm-shift) * 0.3));
+}
+
+/* Signature Endfield Industrial Hazard Caution Tape */
+.ef-hazard-stripe {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--ef-yellow) 0px,
+    var(--ef-yellow) 6px,
+    #141518 6px,
+    #141518 12px
+  );
+}
+
+.ef-hatch-light {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--surface-divider) 0px,
+    var(--surface-divider) 3px,
+    transparent 3px,
+    transparent 8px
+  );
+}
+
+/* 1. 4-Corner Contracting Tactical Targeting Reticle on Hover! */
+.ef-target-lock {
+  position: relative;
+  transition: transform calc(140ms / var(--anim-speed)) cubic-bezier(0.16, 1, 0.3, 1),
+    border-color calc(140ms / var(--anim-speed)) linear,
+    background calc(140ms / var(--anim-speed)) linear;
+}
+
+.ef-target-lock::before,
+.ef-target-lock::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  pointer-events: none;
+  opacity: 0;
+  transition: transform calc(160ms / var(--anim-speed)) cubic-bezier(0.16, 1, 0.3, 1),
+    opacity calc(140ms / var(--anim-speed)) linear;
+}
+
+.ef-target-lock::before {
+  top: -3px;
+  left: -3px;
+  border-top: 2px solid var(--ef-yellow);
+  border-left: 2px solid var(--ef-yellow);
+  transform: translate(-5px, -5px);
+}
+
+.ef-target-lock::after {
+  bottom: -3px;
+  right: -3px;
+  border-bottom: 2px solid var(--surface-border-strong);
+  border-right: 2px solid var(--surface-border-strong);
+  transform: translate(5px, 5px);
+}
+
+.ef-target-lock:hover::before,
+.ef-target-lock:hover::after,
+.ef-target-lock.is-locked::before,
+.ef-target-lock.is-locked::after {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+/* 2. Flowing Industrial AIC Conveyor Power Line */
+@keyframes astra-ef-conveyor {
+  from { background-position: 0 0; }
+  to { background-position: 36px 0; }
+}
+
+.ef-conveyor-track {
+  height: 2px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--surface-border-strong) 0px,
+    var(--surface-border-strong) 10px,
+    transparent 10px,
+    transparent 18px
+  );
+  background-size: 36px 2px;
+  animation: astra-ef-conveyor calc(1400ms / var(--anim-speed)) linear infinite;
+}
+
+/* 3. Radar Vertical Laser Sweep Over Ebbinghaus Oscilloscope */
+@keyframes astra-ef-radar {
+  0% { transform: translateX(-10%); opacity: 0; }
+  12% { opacity: 0.9; }
+  85% { opacity: 0.9; }
+  100% { transform: translateX(108%); opacity: 0; }
+}
+
+.ef-radar-beam {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 22%;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 230, 0, 0.22) 86%, var(--ef-yellow) 100%);
+  animation: astra-ef-radar calc(3400ms / var(--anim-speed)) linear infinite;
+  pointer-events: none;
+}
+
+/* 4. Slowly Rotating Blueprint Orbital Ring */
+@keyframes astra-ef-orbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.ef-orbital-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: astra-ef-orbit calc(48000ms / var(--anim-speed)) linear infinite;
+}
+
+/* 5. Staggered Industrial Terminal Boot Cascade */
+@keyframes astra-ef-boot-item {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+    clip-path: inset(0 0 24% 0);
+  }
+  99% {
+    opacity: 1;
+    transform: translateY(0);
+    clip-path: inset(0 0 0 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    clip-path: none;
+  }
+}
+
+.ef-boot-1 { animation: astra-ef-boot-item calc(220ms / var(--anim-speed)) cubic-bezier(0.16, 1, 0.3, 1) 0ms backwards; }
+.ef-boot-2 { animation: astra-ef-boot-item calc(220ms / var(--anim-speed)) cubic-bezier(0.16, 1, 0.3, 1) 70ms backwards; }
+.ef-boot-3 { animation: astra-ef-boot-item calc(220ms / var(--anim-speed)) cubic-bezier(0.16, 1, 0.3, 1) 140ms backwards; }
+
+/* 6. Pulsing Warning Signal Pip */
+@keyframes astra-ef-blink {
+  0%, 100% { opacity: 1; }
+  48% { opacity: 1; }
+  52% { opacity: 0.25; }
+  96% { opacity: 0.25; }
+}
+
+.ef-signal-blink {
+  animation: astra-ef-blink calc(1500ms / var(--anim-speed)) step-end infinite;
+}
+
+.ef-cut {
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+}
+
+.ef-cut-both {
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+}
+
+.ef-corners {
+  position: relative;
+}
+
+.ef-corners::before,
+.ef-corners::after {
+  content: "";
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  pointer-events: none;
+}
+
+.ef-corners::before {
+  top: 0;
+  left: 0;
+  border-top: 1.5px solid var(--ef-yellow);
+  border-left: 1.5px solid var(--ef-yellow);
+}
+
+.ef-corners::after {
+  bottom: 0;
+  right: 0;
+  border-bottom: 1.5px solid var(--surface-border-strong);
+  border-right: 1.5px solid var(--surface-border-strong);
+}
+
+@keyframes astra-ef-shutter {
+  0% {
+    opacity: 0;
+    transform: translateX(var(--paradigm-shift));
+    clip-path: inset(0 6% 0 0);
+  }
+  99% {
+    opacity: 1;
+    transform: translateX(0);
+    clip-path: inset(0 0 0 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+    clip-path: none;
+  }
+}
+
+.ef-shutter {
+  animation: astra-ef-shutter calc(180ms / var(--anim-speed)) cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+@keyframes astra-ef-scan {
+  0% {
+    transform: translateX(-45%);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateX(280%);
+    opacity: 0;
+  }
+}
+
+.ef-scan-host {
+  position: relative;
+  overflow-x: hidden;
+}
+
+.ef-scan-host::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 36%;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, var(--ef-yellow), transparent);
+  animation: astra-ef-scan calc(380ms / var(--anim-speed)) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  pointer-events: none;
+}
+
+.ef-scan-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 36%;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, var(--ef-yellow), transparent);
+  animation: astra-ef-scan calc(380ms / var(--anim-speed)) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.ef-row {
+  position: relative;
+  border-bottom: 1px solid var(--surface-divider);
+  transition: background calc(160ms / var(--anim-speed)) linear,
+    padding-left calc(170ms / var(--anim-speed)) cubic-bezier(0.16, 1, 0.3, 1),
+    border-color calc(160ms / var(--anim-speed)) linear;
+}
+
+.ef-row::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 10px;
+  bottom: 10px;
+  width: 3px;
+  background: transparent;
+  transition: background calc(150ms / var(--anim-speed)) linear;
+}
+
+.ef-row:hover:not(:disabled),
+.ef-row.is-armed {
+  background: var(--surface-hover);
+  padding-left: calc(10px + var(--paradigm-shift) * 0.65);
+  border-bottom-color: var(--surface-border-strong);
+}
+
+.ef-row:hover:not(:disabled)::before,
+.ef-row.is-armed::before {
+  background: var(--ef-yellow);
+}
+
+.ef-row.is-correct {
+  background: var(--success-soft);
+  border-bottom-color: var(--success);
+  padding-left: calc(10px + var(--paradigm-shift) * 0.65);
+}
+.ef-row.is-correct::before { background: var(--success); }
+
+.ef-row.is-wrong {
+  background: var(--danger-soft);
+  border-bottom-color: var(--danger);
+  padding-left: calc(10px + var(--paradigm-shift) * 0.65);
+}
+.ef-row.is-wrong::before { background: var(--danger); }
+
+@keyframes astra-ef-wave {
+  0%, 100% { transform: scaleY(0.28); }
+  50% { transform: scaleY(1); }
+}
+
+.ef-wave-bar {
+  transform-origin: bottom;
+  transform: scaleY(0.32);
+}
+
+.ef-speaking .ef-wave-bar {
+  animation: astra-ef-wave calc(340ms / var(--anim-speed)) ease-in-out infinite;
+}
+
+/* Ensure authentic gallery canvas background for all 8 paradigm styles when no custom wallpaper is set */
+[data-style="editorial"] .astra-backdrop-layer,
+[data-style="arch-deck"] .astra-backdrop-layer,
+[data-style="tokyo-tdc"] .astra-backdrop-layer,
+[data-style="dumbar-poster"] .astra-backdrop-layer,
+[data-style="song-celadon"] .astra-backdrop-layer,
+[data-style="cinema-monograph"] .astra-backdrop-layer,
+[data-style="livepaper-dot"] .astra-backdrop-layer,
+[data-style="endfield-protocol"] .astra-backdrop-layer {
+  background: var(--paradigm-canvas) !important;
+}
+
+/* ============================================================================
+   Base Typography & Atmospheric Canvas with Organic Film Grain
+   ============================================================================ */
+html, body, #root {
+  min-height: 100%;
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  -webkit-font-smoothing: subpixel-antialiased;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.025em;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.astra-backdrop-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  transition: background 0.5s ease;
+}
+
+/* Tactile fine-art paper/glass micro-grain (eliminates flat digital gradient banding) */
+.astra-grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+/* ============================================================================
+   Core Surfaces + Live Mouse-Tracking Specular Glass Reflection
+   ============================================================================ */
+.astra-shell {
+  background: var(--shell-bg);
+  backdrop-filter: var(--surface-blur);
+  -webkit-backdrop-filter: var(--surface-blur);
+  border: 1px solid var(--surface-border);
+  box-shadow: var(--surface-shadow);
+}
+
+.astra-sidebar {
+  background: var(--sidebar-bg);
+  backdrop-filter: var(--surface-blur);
+  -webkit-backdrop-filter: var(--surface-blur);
+  border-right: 1px solid var(--surface-divider);
+}
+
+.astra-panel {
+  position: relative;
+  background: var(--surface-bg);
+  backdrop-filter: var(--surface-blur);
+  -webkit-backdrop-filter: var(--surface-blur);
+  border: 1px solid var(--surface-border);
+  box-shadow: var(--surface-shadow);
+  transition: transform var(--dur-base) var(--ease-motion), box-shadow var(--dur-base) ease, background var(--dur-base) ease, border-color var(--dur-base) ease;
+}
+
+.astra-panel-strong {
+  background: var(--surface-bg-strong);
+  backdrop-filter: var(--surface-blur);
+  -webkit-backdrop-filter: var(--surface-blur);
+  border: 1px solid var(--surface-border);
+  box-shadow: var(--surface-shadow);
+}
+
+.astra-card {
+  position: relative;
+  background: var(--surface-card);
+  backdrop-filter: var(--surface-blur);
+  -webkit-backdrop-filter: var(--surface-blur);
+  border: 1px solid var(--surface-border);
+  box-shadow: var(--surface-shadow-sm);
+  transition: transform var(--dur-base) var(--ease-motion), box-shadow var(--dur-base) ease, background var(--dur-fast) ease, border-color var(--dur-fast) ease;
+}
+
+.astra-card-interactive:hover {
+  background: var(--surface-hover);
+  transform: translateY(var(--hover-lift));
+  box-shadow: var(--surface-shadow);
+}
+
+/* Real-time cursor-following specular highlight for Liquid Glass & interactive cards */
+.astra-specular {
+  position: relative;
+  overflow: hidden;
+}
+
+.astra-specular::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    360px circle at var(--mx, -200px) var(--my, -200px),
+    var(--specular-color),
+    transparent 52%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.32s ease;
+  z-index: 1;
+}
+
+.astra-specular:hover::after {
+  opacity: 1;
+}
+
+.astra-specular > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Liquid Glass top specular edge prism line */
+[data-style="liquid-glass"] .astra-glass-shimmer::before {
+  content: "";
+  position: absolute;
+  inset: 0 24px auto 24px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.72), transparent);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.astra-inset {
+  background: var(--surface-inset);
+  box-shadow: var(--inset-shadow);
+  border: 1px solid transparent;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.astra-inset:focus-within {
+  border-color: var(--brand);
+  box-shadow: var(--inset-shadow), 0 0 0 3px var(--brand-soft);
+}
+
+.astra-nav-active {
+  background: var(--nav-active-bg);
+  color: var(--nav-active-fg);
+  box-shadow: var(--nav-active-shadow);
+}
+
+/* Claymorphic Pastel Tiles */
+.astra-tile-peach {
+  background: var(--clay-peach-bg);
+  border: 1px solid var(--surface-border);
+  box-shadow: var(--clay-peach-shadow);
+}
+
+.astra-tile-lavender {
+  background: var(--clay-lavender-bg);
+  border: 1px solid var(--surface-border);
+  box-shadow: var(--clay-lavender-shadow);
+}
+
+.astra-tile-mint {
+  background: var(--clay-mint-bg);
+  border: 1px solid var(--surface-border);
+  box-shadow: var(--clay-mint-shadow);
+}
+
+/* Sculpted Soft-3D Squircle Icon Tile (Dribbble/Apple signature polish) */
+.astra-squircle {
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    0 8px 18px -6px rgba(15, 23, 42, 0.16),
+    inset 0 2px 3px rgba(255, 255, 255, 0.55),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.12);
+}
+
+/* Signature Dark Flip-Clock Exam Countdown Widget */
+.astra-flip-widget {
+  background: var(--flip-card-bg);
+  color: #f8fafc;
+  box-shadow:
+    0 18px 36px -14px rgba(15, 18, 36, 0.52),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.astra-flip-digit {
+  background: var(--flip-digit-bg);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+/* Tactile Buttons */
+.astra-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  font-weight: 600;
+  border-radius: 16px;
+  cursor: pointer;
+  user-select: none;
+  transition: transform var(--dur-fast) var(--ease-motion), box-shadow var(--dur-fast) ease, background var(--dur-fast) ease, opacity var(--dur-fast) ease, filter var(--dur-fast) ease;
+}
+
+.astra-btn:active:not(:disabled) {
+  transform: scale(var(--btn-press));
+}
+
+.astra-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.astra-btn-primary {
+  background: var(--cta-bg);
+  color: var(--cta-fg);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  box-shadow: var(--cta-shadow);
+}
+
+.astra-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.05);
+  transform: translateY(calc(var(--hover-lift) * 0.6));
+}
+
+.astra-btn-secondary {
+  background: var(--surface-card);
+  backdrop-filter: var(--surface-blur);
+  -webkit-backdrop-filter: var(--surface-blur);
+  color: var(--text-primary);
+  border: 1px solid var(--surface-border);
+  box-shadow: var(--surface-shadow-sm);
+}
+
+.astra-btn-secondary:hover:not(:disabled) {
+  background: var(--surface-hover);
+  transform: translateY(calc(var(--hover-lift) * 0.45));
+}
+
+.astra-pill {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* Study Arena choice highlights */
+.astra-choice-correct {
+  background: linear-gradient(95deg, rgba(14, 165, 114, 0.22), rgba(56, 189, 248, 0.12)) !important;
+  border: 1.5px solid var(--success) !important;
+  box-shadow: 0 10px 28px -8px rgba(14, 165, 114, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.45) !important;
+}
+
+.astra-choice-wrong {
+  background: linear-gradient(95deg, rgba(236, 63, 102, 0.2), rgba(251, 113, 133, 0.08)) !important;
+  border: 1.5px solid var(--danger) !important;
+  box-shadow: 0 10px 24px -8px rgba(236, 63, 102, 0.26) !important;
+}
+
+/* Concealed mask for table self-testing */
+.astra-masked {
+  filter: blur(7px);
+  opacity: 0.42;
+  user-select: none;
+  transition: filter 0.22s ease, opacity 0.22s ease;
+  cursor: pointer;
+}
+
+.astra-masked:hover {
+  filter: blur(3px);
+  opacity: 0.72;
+}
+
+/* Subtle entrance & waveform animations */
+@keyframes astra-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(var(--enter-y));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.astra-enter {
+  animation: astra-fade-up var(--dur-enter) var(--ease-motion) backwards;
+}
+
+@keyframes astra-wave {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+
+.astra-wave-bar {
+  animation: astra-wave 0.9s ease-in-out infinite;
+  transform-origin: center;
+}
+
+/* ============================================================================
+   UI v5.2 MOTION DESIGN ENGINEERING SYSTEM
+   Inspired by Emil Kowalski (Animations on the Web), Rauno Freiberg (Vercel),
+   & Awwwards 2025-2026 Editorial / Sci-Fi Micro-Interaction Craft
+   ============================================================================ */
+
+/* 1. Mass-Aware Modal & Floating Audio Dock Entry (Never scale from 0!) */
+@keyframes astra-modal-pop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.955);
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0px);
+  }
+}
+
+.astra-modal-enter {
+  animation: astra-modal-pop calc(220ms / var(--anim-speed)) cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+@keyframes astra-dock-rise {
+  from {
+    opacity: 0;
+    transform: translateY(26px) scale(0.96);
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0px);
+  }
+}
+
+.astra-dock-enter {
+  animation: astra-dock-rise calc(260ms / var(--anim-speed)) cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+/* 2. Tactile StudyArena Answer Choreography (Wrong Shake + Correct Pop + Floating Reward) */
+@keyframes astra-wrong-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-4px); }
+  42% { transform: translateX(3.5px); }
+  66% { transform: translateX(-2px); }
+  84% { transform: translateX(1.5px); }
+}
+
+.astra-wrong-shake {
+  animation: astra-wrong-shake calc(320ms / var(--anim-speed)) cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes astra-answer-pop {
+  0% { transform: scale(0.985); }
+  45% { transform: scale(1.012); }
+  100% { transform: scale(1); }
+}
+
+.astra-answer-pop {
+  animation: astra-answer-pop calc(240ms / var(--anim-speed)) cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes astra-float-reward {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.94);
+  }
+  22% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1);
+  }
+  78% {
+    opacity: 1;
+    transform: translateY(-12px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-22px) scale(0.98);
+  }
+}
+
+.astra-float-reward {
+  animation: astra-float-reward calc(1150ms / var(--anim-speed)) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  pointer-events: none;
+}
+
+/* 3. Organic Tight Stagger Cascade (38ms per item — Emil Kowalski guideline) */
+@keyframes astra-stagger-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--enter-y));
+    filter: blur(1.5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0px);
+  }
+}
+
+.astra-stagger {
+  animation: astra-stagger-in calc(280ms / var(--anim-speed)) var(--ease-motion) backwards;
+  animation-delay: calc(var(--stagger-i, 0) * 38ms / var(--anim-speed));
+}
+
+/* Universal tactile press feedback (feels like interface listens without shrinking overtly) */
+.astra-press {
+  transition: transform calc(140ms / var(--anim-speed)) cubic-bezier(0.16, 1, 0.3, 1);
+}
+.astra-press:active:not(:disabled) {
+  transform: scale(0.975);
+}
+
+/* 4. Theme 01 (Editorial): Ink-Drawn Double Rule + SVG Ebbinghaus Curve Draw + Paper Unveil */
+@keyframes astra-ed-rule {
+  from { transform: scaleX(0); opacity: 0.4; }
+  to { transform: scaleX(1); opacity: 1; }
+}
+
+.ed-double-rule {
+  transform-origin: left center;
+  animation: astra-ed-rule calc(460ms / var(--anim-speed)) cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes astra-ed-curve {
+  from { stroke-dashoffset: 420; }
+  to { stroke-dashoffset: 0; }
+}
+
+.ed-curve-draw {
+  stroke-dasharray: 420;
+  animation: astra-ed-curve calc(820ms / var(--anim-speed)) cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes astra-ed-page {
+  from { opacity: 0; transform: translateY(6px); filter: blur(1.5px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+.ed-page-enter {
+  animation: astra-ed-page calc(320ms / var(--anim-speed)) cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+/* 5. Theme 05 (Arch-Deck): Interactive 3-Layer Deck Fan-Out on Hover + Rigid Snap Page Enter */
+.ar-deck-wrap:hover .ar-stack-back-1 {
+  transform: rotate(calc(var(--deck-tilt) * -1.85)) translate(-6px, 2px);
+}
+
+.ar-deck-wrap:hover .ar-stack-back-2 {
+  transform: rotate(calc(var(--deck-tilt) * 2.15)) translate(8px, 10px);
+}
+
+@keyframes astra-ar-snap {
+  from { opacity: 0; transform: translateX(-10px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.ar-page-enter {
+  animation: astra-ar-snap calc(200ms / var(--anim-speed)) cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+/* 6. Theme 06 (Tokyo TDC): Paper Sheet Glide & Interactive Crop-Mark Expansion */
+@keyframes astra-tdc-page {
+  from { opacity: 0; transform: translateX(-8px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.tdc-page-enter {
+  animation: astra-tdc-page calc(320ms / var(--anim-speed)) cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.tdc-crop::before,
+.tdc-crop::after {
+  transition: transform calc(200ms / var(--anim-speed)) var(--ease-motion), color calc(180ms / var(--anim-speed)) ease;
+}
+
+.tdc-crop:hover::before {
+  transform: scale(1.25) rotate(90deg);
+}
+
+.tdc-crop:hover::after {
+  transform: scale(1.25) rotate(-90deg);
+}
+
+/* 7. Theme 09 (Studio Dumbar): Alternating Kinetic Band Entrance + Colophon Drawer Cascade */
+@keyframes astra-dm-band-left {
+  from { opacity: 0; transform: translateX(-22px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes astra-dm-band-right {
+  from { opacity: 0; transform: translateX(22px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.dm-poster .dm-band-even {
+  animation: astra-dm-band-left calc(320ms / var(--anim-speed)) cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.dm-poster .dm-band-odd {
+  animation: astra-dm-band-right calc(320ms / var(--anim-speed)) cubic-bezier(0.16, 1, 0.3, 1) calc(70ms / var(--anim-speed)) both;
+}
+
+.dm-page-enter {
+  animation: astra-dm-band-left calc(260ms / var(--anim-speed)) cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+/* 8. Theme 10 (Song Celadon): Ambient Ru-Ware Celadon Mist Drift + Ink Ripple */
+@keyframes astra-celadon-mist-drift {
+  0% { transform: translate(0px, 0px) scale(1); opacity: 0.72; }
+  50% { transform: translate(18px, -10px) scale(1.06); opacity: 0.94; }
+  100% { transform: translate(-12px, 8px) scale(0.98); opacity: 0.78; }
+}
+
+[data-style="song-celadon"][data-ambient="on"] .astra-backdrop-layer::before {
+  content: "";
+  position: absolute;
+  inset: -12%;
+  background:
+    radial-gradient(ellipse 46% 38% at 26% 38%, rgba(154, 194, 198, 0.24), transparent 68%),
+    radial-gradient(ellipse 38% 34% at 78% 62%, rgba(176, 208, 211, 0.2), transparent 66%);
+  animation: astra-celadon-mist-drift calc(18000ms / var(--anim-speed)) ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+/* 9. Theme 11 (Cinema Monograph): Overhead Spotlight Aperture Breathe + 35mm Tick Shift */
+@keyframes astra-cinema-aperture {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.08); }
+}
+
+[data-style="cinema-monograph"][data-ambient="on"] .cinema-spotlight {
+  animation: astra-cinema-beam calc(520ms / var(--anim-speed)) var(--ease-motion) both,
+    astra-cinema-aperture calc(9000ms / var(--anim-speed)) ease-in-out calc(600ms / var(--anim-speed)) infinite;
+}
+
+.cinema-ticks {
+  transition: background-position calc(360ms / var(--anim-speed)) cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* 10. Theme 12 (LivePaper): Staggered 7x6 LED Dot-Matrix Wave + Hardware Keycap Press */
+@keyframes astra-dot-wave {
+  0% { opacity: 0; transform: scale(0.3); }
+  70% { opacity: 1; transform: scale(1.18); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.livepaper-dot-wave {
+  animation: astra-dot-wave calc(260ms / var(--anim-speed)) cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc((var(--col, 0) * 34ms + var(--row, 0) * 26ms) / var(--anim-speed));
+}
+
+.livepaper-keycap {
+  transition: transform calc(130ms / var(--anim-speed)) cubic-bezier(0.16, 1, 0.3, 1),
+    border-color calc(140ms / var(--anim-speed)) linear,
+    background calc(140ms / var(--anim-speed)) linear;
+}
+
+.livepaper-keycap:active:not(:disabled) {
+  transform: translateY(1.5px) scale(0.985) !important;
+}
+
+/* 11. Theme 13 (Endfield Protocol): Animated Scrolling Hazard Tape on Hover + CAD Crosshair */
+@keyframes astra-ef-hazard-scroll {
+  from { background-position: 0 0; }
+  to { background-position: 24px 0; }
+}
+
+.ef-hazard-stripe {
+  background-size: 24px 24px;
+}
+
+.ef-hazard-moving,
+.ef-target-lock:hover .ef-hazard-stripe {
+  animation: astra-ef-hazard-scroll calc(900ms / var(--anim-speed)) linear infinite;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.28);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.5);
+}
+
+/* ==========================================================================
+   ASTRA DESKTOP STUDIO v7.0 — FRAMELESS TITLEBAR & SILK MOTION ENGINE
+   ========================================================================== */
+
+:root {
+  --desktop-bar-h: 0px;
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-snappy: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-tactile: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+[data-desktop="on"] {
+  --desktop-bar-h: 36px;
+}
+
+.astra-app-root {
+  padding-top: var(--desktop-bar-h, 0px);
+}
+
+/* Flush viewport geometry under the 36px Antigravity-grade frameless titlebar across ALL 12 paradigms */
+[data-desktop="on"] .min-h-screen {
+  min-height: calc(100vh - var(--desktop-bar-h));
+}
+
+@media (min-width: 1024px) {
+  [data-desktop="on"] .lg\:h-screen {
+    height: calc(100vh - var(--desktop-bar-h));
+  }
+}
+
+[data-desktop="on"] .dm-colophon-drawer {
+  top: var(--desktop-bar-h);
+}
+
+/* Frameless Titlebar Button Micro-Physics */
+.astra-desktop-titlebar {
+  transition: background-color calc(220ms / var(--anim-speed)) var(--ease-spring),
+    border-color calc(220ms / var(--anim-speed)) var(--ease-spring),
+    color calc(220ms / var(--anim-speed)) var(--ease-spring);
+}
+
+.astra-win-btn {
+  transition: background-color calc(130ms / var(--anim-speed)) var(--ease-snappy),
+    color calc(130ms / var(--anim-speed)) var(--ease-snappy),
+    transform calc(110ms / var(--anim-speed)) var(--ease-snappy);
+}
+
+.astra-win-btn:hover {
+  background: var(--surface-hover, rgba(128, 128, 128, 0.14));
+  color: var(--text-primary) !important;
+}
+
+.astra-win-btn:active {
+  transform: scale(0.92);
+}
+
+[data-style="endfield-protocol"] .astra-win-btn:hover {
+  background: var(--ef-monolith);
+  color: var(--ef-yellow) !important;
+}
+
+.astra-win-close:hover {
+  background: #e11d48 !important;
+  color: #ffffff !important;
+}
+
+/* GPU-Composited Paradigm-Aware View Transitions */
+@keyframes astra-stage-spring {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.994);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes astra-stage-endfield {
+  0% {
+    opacity: 0;
+    transform: translate3d(12px, 0, 0);
+    clip-path: inset(0 3% 0 0);
+  }
+  99% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    clip-path: inset(0 0 0 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    clip-path: none;
+  }
+}
+
+@keyframes astra-stage-celadon {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes astra-stage-cinema {
+  0% {
+    opacity: 0;
+    transform: scale(0.988);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes astra-stage-livepaper {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 4px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.astra-view-stage {
+  animation: astra-stage-spring calc(240ms / var(--anim-speed)) var(--ease-spring) backwards;
+}
+
+[data-style="endfield-protocol"] .astra-view-stage {
+  animation: astra-stage-endfield calc(200ms / var(--anim-speed)) var(--ease-snappy) backwards;
+}
+
+[data-style="song-celadon"] .astra-view-stage {
+  animation: astra-stage-celadon calc(380ms / var(--anim-speed)) var(--ease-spring) backwards;
+}
+
+[data-style="cinema-monograph"] .astra-view-stage {
+  animation: astra-stage-cinema calc(340ms / var(--anim-speed)) cubic-bezier(0.25, 0.1, 0.25, 1) backwards;
+}
+
+[data-style="livepaper-dot"] .astra-view-stage {
+  animation: astra-stage-livepaper calc(180ms / var(--anim-speed)) var(--ease-snappy) backwards;
+}
+
+/* Tactile Press & GPU Lift Enhancement Across Interactive Controls */
+.astra-btn {
+  transition: transform calc(140ms / var(--anim-speed)) var(--ease-snappy),
+    background-color calc(170ms / var(--anim-speed)) ease,
+    border-color calc(170ms / var(--anim-speed)) ease,
+    box-shadow calc(200ms / var(--anim-speed)) var(--ease-spring),
+    opacity calc(150ms / var(--anim-speed)) ease;
+}
+
+.astra-btn:active:not(:disabled) {
+  transform: scale(0.975) translate3d(0, 1px, 0);
+}
+
+/* Staggered Card Grid Cascade (capped cleanly at 8 slots so long tables stay instantaneous) */
+@keyframes astra-cascade-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.astra-stagger > * {
+  animation: astra-cascade-in calc(260ms / var(--anim-speed)) var(--ease-spring) backwards;
+}
+.astra-stagger > *:nth-child(2) { animation-delay: calc(28ms / var(--anim-speed)); }
+.astra-stagger > *:nth-child(3) { animation-delay: calc(56ms / var(--anim-speed)); }
+.astra-stagger > *:nth-child(4) { animation-delay: calc(84ms / var(--anim-speed)); }
+.astra-stagger > *:nth-child(5) { animation-delay: calc(112ms / var(--anim-speed)); }
+.astra-stagger > *:nth-child(6) { animation-delay: calc(140ms / var(--anim-speed)); }
+.astra-stagger > *:nth-child(7) { animation-delay: calc(168ms / var(--anim-speed)); }
+.astra-stagger > *:nth-child(8) { animation-delay: calc(196ms / var(--anim-speed)); }
+
+/* Knowledge Graph Orbital Bloom & Edge Draw Choreography */
+@keyframes astra-kg-node-bloom {
+  0% {
+    opacity: 0;
+    transform: scale(0.86);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes astra-kg-edge-fade {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.kg-node-pop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: astra-kg-node-bloom calc(300ms / var(--anim-speed)) var(--ease-spring) both;
+  animation-delay: calc(var(--kg-idx, 0) * 32ms / var(--anim-speed));
+}
+
+.kg-edge-draw {
+  animation: astra-kg-edge-fade calc(320ms / var(--anim-speed)) var(--ease-snappy) both;
+  animation-delay: calc(var(--kg-idx, 0) * 24ms / var(--anim-speed));
+}
+
+/* Diagnostics & 7/30/90-Day Forecast Bar Growth */
+@keyframes astra-bar-rise {
+  0% {
+    transform: scaleY(0);
+    opacity: 0.35;
+  }
+  100% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+.diag-bar-grow {
+  transform-origin: bottom;
+  will-change: transform;
+  animation: astra-bar-rise calc(380ms / var(--anim-speed)) var(--ease-spring) both;
+  animation-delay: calc(var(--bar-idx, 0) * 18ms / var(--anim-speed));
+}
+
+/* Paradigm-Native Slim Scrollbars (Zero Ugly Default Windows Grey Bars!) */
+[data-style="endfield-protocol"] ::-webkit-scrollbar-thumb {
+  background: rgba(20, 21, 24, 0.32);
+  border-radius: 0px;
+}
+[data-style="endfield-protocol"] ::-webkit-scrollbar-thumb:hover {
+  background: var(--ef-yellow);
+}
+[data-style="song-celadon"] ::-webkit-scrollbar-thumb {
+  background: rgba(114, 152, 156, 0.35);
+}
+[data-style="cinema-monograph"] ::-webkit-scrollbar-thumb {
+  background: rgba(235, 200, 140, 0.25);
+}
+[data-style="livepaper-dot"] ::-webkit-scrollbar-thumb {
+  background: rgba(34, 34, 34, 0.28);
+}
+
+/* Strict Motion-Off & Accessibility Respect */
+[data-anim="off"] .astra-view-stage,
+[data-anim="off"] .astra-stagger > *,
+[data-anim="off"] .kg-node-pop,
+[data-anim="off"] .kg-edge-draw,
+[data-anim="off"] .diag-bar-grow {
+  animation: none !important;
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .astra-view-stage,
+  .astra-stagger > *,
+  .kg-node-pop,
+  .kg-edge-draw,
+  .diag-bar-grow {
+    animation: none !important;
+    transition: none !important;
+  }
+}
